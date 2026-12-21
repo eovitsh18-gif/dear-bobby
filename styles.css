@@ -4485,3 +4485,5 @@ html body.pg-her-words #main .ism-g-family .ism-family-soon:not(#_){margin-inlin
 @media (min-width:760px){html body.pg-her-words #main .ism-song-li :is(figure,h3,blockquote,blockquote p,figcaption):not(#_):not(#_){text-align:center!important}}
 html body.pg-her-words #main .ism-clap-card .ism-clap::after{content:"\A";white-space:pre}
 html body.pg-her-words #main .ism-songs figure{padding-inline-end:1.85rem}
+/* Google's copy of the font has no small capitals, so browsers drew this line in mixed sizes; plain capitals instead */
+html body .hs-kick{font-variant:normal!important;font-variant-caps:normal!important;text-transform:uppercase!important;font-size:calc(var(--fs-body) * .78)!important}
