@@ -4,7 +4,9 @@
 [data-theme="dark"]{--n-paper:#1c141b;--n-blush:#2a1d28;--n-ink:#f6ebe6;--n-soft:#cdbbc3;--n-plum:#e3bfdc;--n-deep:#120c11;--n-red:#f0808d;--n-line:#43313f}
 html[data-lang="he"]{--n-disp:"Frank Ruhl Libre","EB Garamond",serif;--n-text:"Heebo","Source Serif 4",sans-serif}
 html{scroll-padding-top:5.5rem}
-body.nx{background:var(--n-paper);color:var(--n-ink)}
+body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
+.nx *,.nx *::before,.nx *::after,.nh *,.nf *{box-sizing:border-box}
+.nm ul,.nm ol{margin:0}
 /* ---- header on every page ---- */
 .nh{position:sticky;top:0;z-index:60;background:var(--n-paper);border-bottom:1px solid var(--n-line);font-family:var(--n-text)}
 .nh-in{max-width:84rem;margin:0 auto;padding:.5rem clamp(1rem,3vw,2rem);display:flex;align-items:center;gap:clamp(.8rem,2vw,2rem);min-height:4.25rem}
@@ -47,7 +49,7 @@ body.nx{background:var(--n-paper);color:var(--n-ink)}
 .nm h1,.nm h2,.nm h3{font-family:var(--n-disp);font-weight:500;color:var(--n-plum);letter-spacing:-.01em;line-height:1.05;margin:0;text-align:start;text-transform:none;border:0;padding:0}
 .nm h1::before,.nm h1::after,.nm h2::before,.nm h2::after,.nm h3::before,.nm h3::after{content:none!important;display:none!important}
 .nm h1{font-size:clamp(3rem,8vw,6.25rem)}.nm h2{font-size:clamp(2.1rem,4.6vw,3.5rem)}.nm h3{font-size:clamp(1.5rem,2.6vw,2rem)}
-.nm p{margin:0;max-width:36em}.nm img{display:block;width:100%;height:auto;border-radius:4px}
+.nm p{margin:0;max-width:36em;text-align:start}.nm img{display:block;width:100%;height:auto;border-radius:4px}
 .nm a{color:var(--n-plum)}
 .nw{max-width:84rem;margin:0 auto;padding-inline:clamp(1rem,3vw,2rem)}
 .nm .n-lede{font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.45;color:var(--n-soft)}
@@ -94,6 +96,7 @@ body.nx{background:var(--n-paper);color:var(--n-ink)}
 @media(max-width:800px){.n-fam{grid-template-columns:1fr}}
 .n-love{text-align:center;background:var(--n-blush)}
 .nm .n-love h2,.nm .n-love p{text-align:center;margin-inline:auto}
+.nm .n-say p{text-align:center}
 .nm .n-names{font-family:var(--n-disp);font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.4;margin-top:1.5rem;color:var(--n-ink);max-width:26em;text-wrap:balance}
 /* ---- page head ---- */
 .n-head{padding-block:clamp(2.25rem,6vw,5rem) clamp(1.5rem,3vw,2.5rem);display:flex;flex-direction:column;gap:1.1rem}
