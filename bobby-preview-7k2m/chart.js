@@ -33,6 +33,8 @@
   var all, nA, nB, sideStart, sideEnd, totalW, totalH, canvas, svg, notes = D.notes || [], rowH = H + GY;
   var vp = root.querySelector('.ped-viewport');
   var NS = 'http://www.w3.org/2000/svg';
+  function gut() { return vp.clientWidth >= 760 ? 148 : 0; }
+  function vpW() { return vp.clientWidth - gut(); }
   var lineSet = {}; // the ancestors on a line opened from a "Great rabbis" card: shown even when folded
   var hiddenMemo = {};
   function hiddenAbove(id) { // how many distinct ancestors sit above this person
@@ -73,12 +75,12 @@
     nodes = {}; all = []; maxDepth = 0; cursor = 0;
     var A = byId[D.focus[0]], B = byId[D.focus[1]];
     sideStart = {}; sideEnd = {};
-    sideStart.his = cursor; place(A.id, 0, [], { first: 'Elimelech', sex: 'm' }); sideEnd.his = cursor - GX;
+    sideStart.his = cursor; place(A.id, 0, [], { first: 'Meilech', sex: 'm' }); sideEnd.his = cursor - GX;
     cursor += SIDE_GAP;
     sideStart.hers = cursor; place(B.id, 0, [], { first: 'Roiza', sex: 'f' }); sideEnd.hers = cursor - GX;
     nA = nodes[A.id]; nB = nodes[B.id];
     nA.x = sideEnd.his - W; nB.x = sideStart.hers;
-    nA.rel = 'Elimelech'; nB.rel = 'Roiza';
+    nA.rel = 'Bobby’s father'; nB.rel = 'Bobby’s mother';
     // ---------- the line downward: the couple's daughter and the family below her (living family, names only) ----------
     // Each row is laid out as units (a person with a spouse or co-parent beside them), centred under the parents.
     minDepth = 0;
@@ -130,7 +132,7 @@
     svg.classList.add('ped-lines');
     // generation bands (alternating tint), counted from Elimelech's row
     for (var dd = minDepth; dd <= maxDepth; dd++) {
-      var band = el('div', 'ped-band' + ((dd - minDepth) % 2 ? ' odd' : '') + (dd === 0 ? ' focus-row' : ''));
+      var band = el('div', 'ped-band' + ((dd - minDepth) % 2 ? ' odd' : '') + (dd === -1 ? ' focus-row' : ''));
       band.style.top = (yOf(dd) - GY / 2) + 'px'; band.style.height = rowH + 'px';
       canvas.appendChild(band);
     }
@@ -175,7 +177,7 @@
       b.appendChild(el('span', 'pn-name', p.short || p.name));
       if (n.dup) { b.appendChild(el('span', 'pn-meta', 'appears twice in the tree ↺')); b.setAttribute('aria-label', (p.short || p.name) + (p.short && p.name && p.short !== p.name ? ' (' + p.name + ')' : '') + ', shown elsewhere in the tree. Show details'); canvas.appendChild(b); return; }
       if (p.name_he) { var he = el('bdi', 'pn-he he', p.name_he); he.lang = 'he'; he.dir = 'rtl'; b.appendChild(he); }
-      var meta = [dates(p), p.place].filter(Boolean).join(' · ');
+      var meta = dates(p);
       if (meta) b.appendChild(el('span', 'pn-meta', meta));
       if (p.title) b.appendChild(el('span', 'pn-title', p.title));
       else if (p.rb) b.appendChild(el('span', 'pn-title', 'Rabbi'));
@@ -237,20 +239,20 @@
       var st = getComputedStyle(root);
       var col = { base: st.getPropertyValue('--mm-base') || '#b9a582', rb: st.getPropertyValue('--mm-rabbi') || '#8a2f3c', hyd: st.getPropertyValue('--mm-hyd') || '#333', path: st.getPropertyValue('--mm-path') || '#c9932e', me: st.getPropertyValue('--mm-me') || '#c9932e' };
       all.forEach(function (n) {
-        var p = n.p; g.fillStyle = (root.classList.contains('path-on') && canvas.querySelector('.pn-path[data-id="' + p.id + '"]')) ? col.path : p.id === 'elliot' ? col.me : p.rb ? col.rb : (p.memorial || p.hyd) ? col.hyd : col.base;
+        var p = n.p; g.fillStyle = (root.classList.contains('path-on') && canvas.querySelector('.pn-path[data-id="' + p.id + '"]')) ? col.path : p.id === 'henny' ? col.me : p.rb ? col.rb : (p.memorial || p.hyd) ? col.hyd : col.base;
         g.fillRect(n.x * k, n.y * k, Math.max(1, (n.w || W) * k), Math.max(1, H * k));
       });
     }
     function view() {
       if (!cw) return;
-      var vw = vp.clientWidth, vh = vp.clientHeight, x = -tx / s * k, y = -ty / s * k, w = vw / s * k, h = vh / s * k;
+      var vw = vpW(), vh = vp.clientHeight, x = -tx / s * k, y = -ty / s * k, w = vw / s * k, h = vh / s * k;
       var x0 = Math.max(0, x), y0 = Math.max(0, y), x1 = Math.min(cw, x + w), y1 = Math.min(ch, y + h);
       box.style.transform = 'translate(' + x0 + 'px,' + y0 + 'px)'; box.style.width = Math.max(4, x1 - x0) + 'px'; box.style.height = Math.max(4, y1 - y0) + 'px';
       wrap.classList.toggle('all-in', w >= cw && h >= ch);
     }
     function go(e, anim) {
       var r = cv.getBoundingClientRect(), mx = (e.clientX - r.left) / k, my = (e.clientY - r.top) / k;
-      tx = vp.clientWidth / 2 - mx * s; ty = vp.clientHeight / 2 - my * s; clamp(); apply(anim);
+      tx = vpW() / 2 - mx * s; ty = vp.clientHeight / 2 - my * s; clamp(); apply(anim);
     }
     var drag = false;
     wrap.addEventListener('pointerdown', function (e) { e.stopPropagation(); drag = true; root.classList.add('moving'); try { wrap.setPointerCapture(e.pointerId); } catch (_) {} go(e, 1); });
@@ -261,10 +263,10 @@
   })();
   var gens = el('div', 'ped-gens'); gens.setAttribute('aria-hidden', 'true'); vp.appendChild(gens);
   setTimeout(function () { buildGens(); mini.draw(); placeGens(); mini.view(); }, 0);
-  function genName(n) { var g = ['Grandchildren', 'Children', 'Bobby', 'Her parents', 'Grandparents', 'Great-grandparents']; return g[n] || (n - 4) + '× great-grandparents'; }
+  function genName(n) { var g = ['Great-grandchild', 'Grandchildren', 'Children', 'Bobby', 'Her parents', 'Grandparents', 'Great-grandparents']; return g[n] || (n - 5) + '× great-grandparents'; }
   function buildGens() {
     gens.textContent = '';
-    for (var d = minDepth; d <= maxDepth; d++) { var g = el('span', 'ped-gen', genName(d - minDepth)); g.dataset.d = d; gens.appendChild(g); }
+    for (var d = minDepth; d <= maxDepth; d++) { var g = el('span', 'ped-gen', genName(d + 4)); g.dataset.d = d; gens.appendChild(g); }
   }
   function placeGens() {
     var vh = vp.clientHeight;
@@ -277,12 +279,12 @@
   function apply(animate) {
     if (animate) { canvas.style.transition = 'transform .55s cubic-bezier(.2,.75,.25,1)'; gens.classList.add('anim'); clearTimeout(animT); animT = setTimeout(function () { canvas.style.transition = ''; gens.classList.remove('anim'); }, 600); }
     else if (canvas.style.transition) { canvas.style.transition = ''; gens.classList.remove('anim'); }
-    canvas.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + s + ')';
+    canvas.style.transform = 'translate3d(' + (tx + gut()) + 'px,' + ty + 'px,0) scale(' + s + ')';
     placeGens(); mini.view();
     if (userMove) { root.classList.add('moving'); clearTimeout(moveT); moveT = setTimeout(function () { root.classList.remove('moving'); }, 1800); }
   }
   function clamp() {
-    var vw = vp.clientWidth, vh = vp.clientHeight, cw = totalW * s, ch = totalH * s, m = 60;
+    var vw = vpW(), vh = vp.clientHeight, cw = totalW * s, ch = totalH * s, m = 60;
     tx = cw + 2 * m < vw ? (vw - cw) / 2 : Math.min(m, Math.max(vw - cw - m, tx));
     ty = ch + 2 * m < vh ? (vh - ch) / 2 : Math.min(m, Math.max(vh - ch - m, ty));
   }
@@ -294,24 +296,24 @@
   // capped at 85% of the window, and left alone in full screen and on phones
   function sizeVp() {
     if (root.classList.contains('full') || vp.clientWidth < 1000) return;
-    var sw = Math.min(MAX, (vp.clientWidth - 32) / totalW);
+    var sw = Math.min(MAX, (vpW() - 32) / totalW);
     var want = Math.round(totalH * sw + 32);
     vp.style.height = Math.max(420, Math.min(want, Math.round(window.innerHeight * 0.85))) + 'px';
   }
   function fit(pad) {
     sizeVp();
     pad = pad == null ? 16 : pad;
-    var vw = vp.clientWidth, vh = vp.clientHeight;
+    var vw = vpW(), vh = vp.clientHeight;
     s = Math.min(MAX, Math.min((vw - pad * 2) / totalW, (vh - pad * 2) / totalH));
     tx = (vw - totalW * s) / 2; ty = (vh - totalH * s) / 2; apply(1);
   }
   function focusBox(x0, x1, y0, y1, maxS) {
-    var vw = vp.clientWidth, vh = vp.clientHeight, pad = 14;
+    var vw = vpW(), vh = vp.clientHeight, pad = 14;
     s = Math.max(MIN, Math.min(maxS || 1, (vw - pad * 2) / (x1 - x0), (vh - pad * 2) / (y1 - y0)));
     tx = vw / 2 - ((x0 + x1) / 2) * s; ty = vh / 2 - ((y0 + y1) / 2) * s; clamp(); apply(1);
   }
   function showSide(side) {
-    var x0 = sideStart[side] - 8, x1 = sideEnd[side] + 8, vw = vp.clientWidth, vh = vp.clientHeight;
+    var x0 = sideStart[side] - 8, x1 = sideEnd[side] + 8, vw = vpW(), vh = vp.clientHeight;
     var fitS = Math.min((vw - 28) / (x1 - x0), (vh - 28) / (yOf(0) + H + 8));
     if (fitS >= 0.5) return focusBox(x0, x1, 0, yOf(0) + H + 8, 1);
     // phone: readable size, the focus person at the bottom centre; drag up and sideways from there
@@ -320,7 +322,7 @@
   }
   function showCouple() {
     // the couple and their parents above, and the family line down to the youngest generation, as large as fits (never tiny)
-    var x0 = nA.x - 8, x1 = nB.x + W + 8, vw = vp.clientWidth, vh = vp.clientHeight;
+    var x0 = nA.x - 8, x1 = nB.x + W + 8, vw = vpW(), vh = vp.clientHeight;
     var bx0 = Infinity, bx1 = -Infinity;
     all.forEach(function (n) { if (n.depth === minDepth) { bx0 = Math.min(bx0, n.x); bx1 = Math.max(bx1, n.x + (n.w || W)); } });
     if (bx0 < x0) x0 = bx0 - 8; if (bx1 > x1) x1 = bx1 + 8;
@@ -342,7 +344,7 @@
   function count() { return Object.keys(pts).length; }
   function center() { var k = Object.keys(pts), x = 0, y = 0; k.forEach(function (i) { x += pts[i].x; y += pts[i].y; }); return { x: x / k.length, y: y / k.length }; }
   function dist() { var k = Object.keys(pts); if (k.length < 2) return 0; var a = pts[k[0]], b = pts[k[1]]; return Math.hypot(a.x - b.x, a.y - b.y); }
-  function local(e) { var r = vp.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function local(e) { var r = vp.getBoundingClientRect(); return { x: e.clientX - r.left - gut(), y: e.clientY - r.top }; }
   vp.addEventListener('pointerdown', function (e) {
     if (e.button && e.button !== 0) return;
     pts[e.pointerId] = local(e);
@@ -384,13 +386,13 @@
 
   root.querySelectorAll('[data-act]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var a = btn.dataset.act, vw = vp.clientWidth, vh = vp.clientHeight;
+      var a = btn.dataset.act, vw = vpW(), vh = vp.clientHeight;
       if (a === 'in') zoomAt(1.35, vw / 2, vh / 2, 1);
       else if (a === 'out') zoomAt(1 / 1.35, vw / 2, vh / 2, 1);
       else if (a === 'me') { if (nodes.elliot) centerOn(nodes.elliot, Math.max(s, 0.8)); }
       else if (a === 'mini') { var on2 = root.classList.toggle('mini-off'); btn.setAttribute('aria-pressed', on2 ? 'false' : 'true'); }
-      else if (a === 'fit') { if (closeMode) setClose(false); fit(); }
-      else if (a === 'close') { setClose(!closeMode); if (closeMode) initial0(); else fit(); }
+      else if (a === 'fit') { if (closeMode) setClose(false); wholeView(); }
+      else if (a === 'close') { setClose(!closeMode); if (closeMode) initial0(); else wholeView(); }
       else if (a === 'his' || a === 'hers') showSide(a);
       else if (a === 'couple') showCouple();
       else if (a === 'family') { if (!closeMode) setClose(true); initial0(); } // polish round (6 Nov 2026): “Bobby’s family”, the opening view
@@ -414,8 +416,10 @@
   })();
 
   // ---------- featured lines ("Path to the Mishpat Tzedek") ----------
+  function wholeView() { var b = nodes.henny; if (!b) return fit(); var vw = vpW(), vh = vp.clientHeight; s = vw < 700 ? 0.7 : 0.62;
+    tx = vw / 2 - (b.x + (b.w || W) / 2) * s; ty = vh - (b.y + H + 24) * s; clamp(); apply(1); }
   function centerOn(n, sc) {
-    var vw = vp.clientWidth, vh = vp.clientHeight; s = sc || s;
+    var vw = vpW(), vh = vp.clientHeight; s = sc || s;
     tx = vw / 2 - (n.x + (n.w || W) / 2) * s; ty = vh / 2 - (n.y + H / 2) * s; clamp(); apply(1);
     var b = canvas.querySelector('.pn[data-id="' + n.p.id + '"]:not(.pn-dup)'); if (b) { b.classList.remove('pn-flash'); void b.offsetWidth; b.classList.add('pn-flash'); }
   }
@@ -424,7 +428,7 @@
     if (!ns.length) return;
     var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     ns.forEach(function (n) { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x + (n.w || W)); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y + H); });
-    var vw = vp.clientWidth, vh = vp.clientHeight, pad = 10;
+    var vw = vpW(), vh = vp.clientHeight, pad = 10;
     var fitS = Math.min(1, (vw - pad * 2) / (x1 - x0 + 16), (vh - pad * 2) / (y1 - y0 + 16));
     if (fitS < 0.45) return centerOn(ns[ns.length - 1], 0.62); // phone: start at the Mishpat Tzedek; the steps below walk down the line
     s = fitS; tx = vw / 2 - ((x0 + x1) / 2) * s; ty = vh / 2 - ((y0 + y1) / 2) * s; clamp(); apply(1);
@@ -456,7 +460,7 @@
   function expandAt(id) {
     expanded[id] = true; render();
     var n = nodes[id]; if (!n) return;
-    var vw = vp.clientWidth, vh = vp.clientHeight; s = Math.max(s, 0.45);
+    var vw = vpW(), vh = vp.clientHeight; s = Math.max(s, 0.45);
     tx = vw / 2 - (n.x + W / 2) * s; ty = vh - (n.y + H + 14) * s; clamp(); apply(1);
   }
   document.addEventListener('keydown', function (e) {
