@@ -132,7 +132,7 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 .n-just.fill::after{display:none}.n-just.fill figure{max-width:none}
 @media(max-width:700px){.n-just.fill figure{flex-basis:40%}}
 /* ---- films ---- */
-.n-film{display:grid;gap:1.25rem;margin-top:clamp(2rem,5vw,4rem)}
+.n-film{display:grid;gap:.75rem;margin-top:clamp(1.25rem,3vw,2rem)}.n-film+.n-film{margin-top:clamp(3rem,7vw,5rem)}.nm .n-film .bx{max-width:min(100%,118vh);width:100%}
 .n-film .bx{position:relative;background:#1b0f19;border-radius:4px;overflow:hidden;aspect-ratio:16/9}
 .n-film video{width:100%;height:100%;display:block;object-fit:contain;background:#1b0f19}
 .n-film .vd-play{position:absolute;inset:auto auto clamp(.75rem,2.5vw,1.75rem) clamp(.75rem,2.5vw,1.75rem);margin:0;transform:none;white-space:nowrap}
@@ -158,6 +158,8 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 .ms-d{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#1b0f19;color:#fff}.ms-d[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .ms-d video{width:100%;height:100%;object-fit:contain;background:#1b0f19}.ms-d .top,.ms-d .bot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem clamp(1rem,3vw,2rem)}
 .nm .ms-d p{font-family:var(--n-disp);font-size:clamp(1.5rem,3vw,2.25rem);margin:0;color:#fff}.ms-d button{font:600 1.125rem/1 var(--n-text);min-height:52px;padding:0 1.25rem;border-radius:4px;border:1.5px solid rgba(255,255,255,.6);background:none;color:#fff;cursor:pointer}.ms-d .nxt{background:#b01f31;border-color:#b01f31}
+body.quiet .ped-tip{display:none!important}
+.mem-two{display:flex;flex-wrap:wrap;gap:1rem clamp(2rem,6vw,5rem);margin:1.5rem 0 2rem;padding:0;list-style:none}.mem-two li{font-family:var(--n-disp);font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;color:var(--n-plum)}.mem-two small{display:block;font:400 1.125rem/1.5 var(--n-text);color:var(--n-ink)}
 /* ---- words ---- */
 .n-saywall{list-style:none;margin:0;padding:0}
 .n-saywall li{border-top:1px solid var(--n-line);padding:clamp(1.1rem,2.6vw,2rem) 0;font-family:var(--n-disp);font-size:clamp(1.9rem,5vw,4rem);line-height:1.08;color:var(--n-plum);text-wrap:balance}
