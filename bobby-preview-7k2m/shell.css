@@ -285,6 +285,7 @@
 :is(#k,html) :is(.search-dlg){--paper:var(--n-paper);--ink:var(--n-ink);--card:var(--n-blush);--card-2:var(--n-blush);--rule:var(--n-line);--gold:var(--n-red);--gold-2:var(--n-red);--muted:var(--n-soft);--sepia:var(--n-plum);font-family:var(--n-text)}
 :is(#k,html) .search-dlg .sr-inner{border-radius:6px!important;font-family:var(--n-text)}
 :is(#k,html) .search-dlg .sr-n{font-family:var(--n-disp);font-size:1.5rem;color:var(--n-plum)}
+:is(#k,html) .search-dlg :is(.sr-m,.sr-close,.sr-hint){font-family:"Source Serif 4",var(--n-text)!important}
 :is(#k,html) .search-dlg .sr-m{font-size:1.0625rem;color:var(--n-soft)}
 :is(#k,html) .search-dlg .sr-he{font-family:"Frank Ruhl Libre",serif;font-size:1.2rem;color:var(--n-soft)}
 :is(#k,html) .search-dlg .sr-av{font-family:var(--n-disp);font-size:1.35rem;color:var(--n-red)}

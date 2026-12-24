@@ -277,7 +277,7 @@
   const yr = (s) => { const m = /(\d{4})/.exec(s || ''); return m ? m[1] : ''; };
   const meta = (p) => {
     if (p.rec) return (isHe() ? 'הקלטה · ' : 'Recording · ') + p.rec.m;
-    if (p.living) { const b = (p.rel || '').split(' · '); return b.find((x) => /Henny’s|Elimelech’s/.test(x)) || b[0]; }
+    if (p.living) { const b = (p.rel || '').split(' · '); return (b.find((x) => /Henny’s|Elimelech’s/.test(x)) || b[0]).replace(/^Daughter of Elimelech and Roiza$/, 'Bobby').replace(/^Daughter of Henny and Sidney$/, 'Bobby’s daughter').replace('Henny’s', 'Bobby’s'); }
     const d = p.chart_dates || [yr(p.born) && 'b. ' + yr(p.born), yr(p.died) && 'd. ' + yr(p.died)].filter(Boolean).join(' · ');
     return [d, p.erel ? p.erel.split(' · ')[0].replace('Bobby’s ', 'Her ') : (/CONFLICT|NOT a|\bper\b|Geni/.test(p.relation || '') ? '' : (p.relation || '').split(/ \(|; |\. /)[0])].filter(Boolean).join(' · ');
   };
