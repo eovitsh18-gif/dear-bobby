@@ -268,3 +268,6 @@ body.quiet main .pg-h{display:block!important}body.quiet main .h-sub{display:blo
 :is(#a#b#c#d,html) body.quiet .nh-lang,:is(#a#b#c#d,html) body.quiet .nh-lang *{font-family:var(--n-text)!important}
 :is(#a#b#c#d,html) body.quiet .pn[data-id="elliot"]{background:var(--n-tint)!important;border:1px solid var(--n-line)!important}
 :is(#a#b#c#d,html) body.quiet main figcaption{margin-top:.5rem!important}
+
+:is(#a#b#c#d,html) body.quiet main .tree-parents{padding-inline:0!important;max-width:calc(var(--n-w))!important}
+:is(#a#b#c#d,html) body.quiet main #memorial figure figcaption{margin-top:.25rem!important;text-align:start!important}
