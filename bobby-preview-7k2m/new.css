@@ -228,7 +228,7 @@ body.quiet main .pg-h{display:block!important}body.quiet main .h-sub{display:blo
 /* ---- soft palette and the last round of fixes ---- */
 [data-theme="light"] .nh{background:#f9f3ee;border-bottom:1px solid #eadfd7}
 [data-theme="light"] .nf{background:#f3e9e2;border-top:1px solid #eadfd7}
-.nm :is(h1,h2,h3){word-spacing:.04em}:is(#a#b#c#d,html) body.quiet main :is(h1,h2,h3){word-spacing:.04em}
+.nm :is(h1,h2,h3){word-spacing:.08em}:is(#a#b#c#d,html) body.quiet main :is(h1,h2,h3){word-spacing:.08em}
 .f-go[hidden]{display:none!important}.f-go{place-items:end start}.f-go span{width:64px;height:64px;margin:1.25rem;box-shadow:0 0 0 3px rgba(255,255,255,.9)}.f-go svg{width:28px;height:28px}
 .lightbox figcaption{text-align:center!important}
 :is(#a#b#c#d,html) body.quiet main button.ch-close{width:auto!important;min-width:max-content!important;white-space:nowrap!important;border-radius:6px!important}
@@ -271,3 +271,4 @@ body.quiet main .pg-h{display:block!important}body.quiet main .h-sub{display:blo
 
 :is(#a#b#c#d,html) body.quiet main .tree-parents{padding-inline:0!important;max-width:calc(var(--n-w))!important}
 :is(#a#b#c#d,html) body.quiet main #memorial figure figcaption{margin-top:.25rem!important;text-align:start!important}
+:is(#a#b#c#d,html) body.quiet main>.subnav ul{padding-inline:0!important;width:calc(100% - 2*var(--n-g))!important;max-width:var(--n-w)!important;margin-inline:auto!important;box-sizing:border-box}
