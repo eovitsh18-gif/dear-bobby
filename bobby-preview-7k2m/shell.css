@@ -233,3 +233,8 @@
 }
 @media(prefers-reduced-motion:reduce){:is(#k,html) .nm *{transition:none!important}
 }
+:is(#k,html) body.quiet .pn .pn-meta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+:is(#k,html) body.quiet .pn:has(.pn-sib) .pn-title{display:none}
+:is(#k,html) body.quiet .pn:has(.pn-hyd){padding-top:1.15rem}
+:is(#k,html) body.quiet .pn:has(.pn-sib){padding-bottom:1.05rem}
+:is(#k,html) body.quiet:not(.src-on) .ped-canvas .pn-dot{display:none!important}

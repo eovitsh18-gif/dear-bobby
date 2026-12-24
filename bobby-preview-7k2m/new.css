@@ -182,3 +182,4 @@ body.quiet,body.quiet main{background:var(--n-paper)!important}body.quiet main{p
 /* search box is opened from Family History only */
 @media print{.nh,.nf,.n-yrs{display:none}}
 @media(prefers-reduced-motion:reduce){.nm *{transition:none!important}}
+body.quiet .pn .pn-meta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}body.quiet .pn:has(.pn-sib) .pn-title{display:none}body.quiet .pn:has(.pn-hyd){padding-top:1.15rem}body.quiet .pn:has(.pn-sib){padding-bottom:1.05rem}body.quiet:not(.src-on) .ped-canvas .pn-dot{display:none!important}
