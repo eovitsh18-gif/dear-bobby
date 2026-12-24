@@ -24,6 +24,8 @@
     }), { rootMargin: '-35% 0px -60% 0px' });
     links.forEach((a) => { const t = document.getElementById(a.hash.slice(1)); if (t) io.observe(t); });
   }
+  // films: the picture is the play button
+  $$('.f-bx').forEach((b) => { const v = b.querySelector('video'), g = b.querySelector('.f-go'); v.controls = false; g.addEventListener('click', () => { g.hidden = true; v.controls = true; v.play().catch(() => {}); v.focus(); }); v.addEventListener('ended', () => { g.hidden = false; v.controls = false; }); });
   // the greetings: one tap plays, and the next follows by itself
   const dg = document.querySelector('.ms-d');
   if (dg) {
