@@ -241,3 +241,30 @@ body.quiet main .pg-h{display:block!important}body.quiet main .h-sub{display:blo
 @media(min-width:900px){:is(#a#b#c#d,html) body.quiet .ped-gens{width:148px!important;background:#f7f0ea!important;border-inline-end:1px solid var(--n-line)!important}:is(#a#b#c#d,html) body.quiet .ped-gen{left:12px!important;background:none!important;border:0!important;padding:0!important;color:var(--n-soft)!important;white-space:normal!important;max-width:128px}}
 [data-theme="dark"] body.quiet .ped-gens{background:#201820!important}[data-theme="dark"] body.quiet .pn[data-id="henny"]{background:#3a2535!important}[data-theme="dark"] body.quiet .pn[data-id="henny"] .pn-name{color:#f3e6ef!important}
 [data-theme="light"] .nf,[data-theme="light"] .nf :is(p,a,li,span){color:#5f4a57}[data-theme="light"] .nf .nf-big{color:#5f2d55}[data-theme="light"] .nf a:hover{color:#7b3f6c}
+
+/* one kind of button, one kind of fold, one rhythm on the family-history pages */
+:is(#a#b#c#d#e,html) body.quiet main :is(summary.ch-more,.btn,.ml-btn,button.qplay,.ped button:not(.pn):not(.pn-up)){border-radius:6px!important}
+:is(#a#b#c#d,html) body.quiet main details.fd{border:0!important;border-top:1px solid var(--n-line)!important;margin:0!important;padding:0!important;background:none!important;max-width:none!important;box-shadow:none!important}
+:is(#a#b#c#d,html) body.quiet main details.fd>summary{display:flex!important;align-items:center!important;gap:.6rem!important;list-style:none!important;padding:.85rem 0!important;margin:0!important;border:0!important;background:none!important;font:600 1rem/1.4 var(--n-text)!important;color:var(--n-plum)!important;cursor:pointer;min-height:48px;text-align:start!important;justify-content:flex-start!important}
+:is(#a#b#c#d,html) body.quiet main details.fd>summary *{font:inherit!important;color:inherit!important;margin:0!important}
+:is(#a#b#c#d,html) body.quiet main details.fd>summary::-webkit-details-marker{display:none!important}
+:is(#a#b#c#d,html) body.quiet main details.fd>summary::before{content:"+"!important;display:inline-block!important;width:1rem!important;height:auto!important;border:0!important;background:none!important;color:var(--n-red)!important;font:500 1.25rem/1 var(--n-text)!important;text-align:center;transform:none!important;margin:0!important}
+:is(#a#b#c#d,html) body.quiet main details.fd[open]>summary::before{content:"\2212"!important}
+:is(#a#b#c#d,html) body.quiet main details.fd>summary::after{content:none!important}
+:is(#a#b#c#d,html) body.quiet main .mem-he{display:block!important;margin:0!important;font-size:1rem!important;color:var(--n-soft)!important;text-align:start}
+:is(#a#b#c#d,html)[data-lang="en"] body.quiet main .mem-he,html[data-lang="en"] body.quiet main .mem-he{text-align:left!important}
+:is(#a#b#c#d,html) body.quiet main .stones{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:2rem 3rem;margin-top:2rem}
+:is(#a#b#c#d,html) body.quiet main .stones .stone{margin:0!important;padding:0!important;border:0!important;background:none!important}
+:is(#a#b#c#d,html) body.quiet main .stones .stone-grid{display:block!important}
+:is(#a#b#c#d,html) body.quiet main .stones .stone-img{max-width:20rem!important;margin:.75rem 0 1rem!important;float:none!important;width:auto!important}
+:is(#a#b#c#d,html) body.quiet main .stones .stone-img img{width:100%!important;height:auto!important;border-radius:3px}
+:is(#a#b#c#d,html) body.quiet main .visit-pair{justify-content:flex-start!important;margin-inline:0!important}
+:is(#a#b#c#d,html) body.quiet main .visit-pair figure{border:0!important;padding:0!important;box-shadow:none!important;background:none!important}
+:is(#a#b#c#d,html) body.quiet main .st-chapter .st-thumbs.ch-more-ph{padding-inline:0!important;margin-inline:0!important}
+:is(#a#b#c#d,html) body.quiet main .st-chapter .st-thumbs.ch-more-ph figure{margin-inline:0!important}
+:is(#a#b#c#d,html) body.quiet main .st-places :is(.wrap,.st-part-h){padding-inline:0!important;margin-inline:0!important;max-width:none!important}
+:is(#a#b#c#d,html) body.quiet main .ar-cap{display:block!important;-webkit-line-clamp:none!important;overflow:visible!important}
+:is(#a#b#c#d,html) body.quiet .nh-nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--n-red)!important}
+:is(#a#b#c#d,html) body.quiet .nh-lang,:is(#a#b#c#d,html) body.quiet .nh-lang *{font-family:var(--n-text)!important}
+:is(#a#b#c#d,html) body.quiet .pn[data-id="elliot"]{background:var(--n-tint)!important;border:1px solid var(--n-line)!important}
+:is(#a#b#c#d,html) body.quiet main figcaption{margin-top:.5rem!important}
