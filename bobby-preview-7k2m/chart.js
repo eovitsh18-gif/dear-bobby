@@ -627,8 +627,8 @@
       sb.addEventListener('click', function () { sheet.close(); centerOn(n, Math.max(s, 0.62)); });
       var sbp = el('p'); sbp.appendChild(sb); body.appendChild(sbp);
     }
-    if (p.erel && !p.focus && p.id !== 'roiza' && lineTo(p.id) && lineTo(p.id).length > 4) {
-      var lb = el('button', 'ps-more', 'Show the line from Elliot on the chart'); lb.type = 'button';
+    if (p.erel && !p.focus && p.id !== 'roiza' && lineTo(p.id) && lineTo(p.id).length > 2) {
+      var lb = el('button', 'ps-more', 'Show the line from Bobby on the chart'); lb.type = 'button';
       lb.addEventListener('click', function () { showLine(p.id); });
       var lbp = el('p'); lbp.appendChild(lb); body.appendChild(lbp);
     }
@@ -642,7 +642,7 @@
 
   // ---------- a line from Elliot up to any ancestor (the "Great rabbis" cards) ----------
   function lineTo(id) {
-    var from = 'elliot'; if (!byId[from] || !byId[id]) return null;
+    var from = 'henny'; if (!byId[from] || !byId[id]) return null;
     var prev = {}; prev[from] = null; var q = [from];
     while (q.length) {
       var x = q.shift(); if (x === id) break; var p = byId[x];
@@ -672,7 +672,7 @@
     root.querySelectorAll('[data-path]').forEach(function (b2) { b2.setAttribute('aria-pressed', 'false'); });
     root.querySelectorAll('[data-path-note]').forEach(function (p) { p.hidden = p.dataset.pathNote !== 'line'; });
     var a = byId[id], txt = root.querySelector('.ped-line-text');
-    if (txt) txt.textContent = 'From Elliot up to ' + a.name + ': ' + (ids.length - 1) + ' generations' + (a.erel ? ' (' + a.erel.split(' · ')[0] + ')' : '') + '. Tap a name to jump to it.';
+    if (txt) txt.textContent = 'From Bobby up to ' + a.name + ': ' + (ids.length - 1) + ' generations' + (a.erel ? ' (' + a.erel.split(' · ')[0] + ')' : '') + '. Tap a name to jump to it.';
     root.classList.add('path-on');
     render(); pathSteps(f); showPath(f);
     var vpTop = vp.getBoundingClientRect().top; if (vpTop > window.innerHeight * 0.55) window.scrollBy(0, vpTop - window.innerHeight * 0.3);

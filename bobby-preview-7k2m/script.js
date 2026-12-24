@@ -279,7 +279,7 @@
     if (p.rec) return (isHe() ? 'הקלטה · ' : 'Recording · ') + p.rec.m;
     if (p.living) return 'Living · name only';
     const d = p.chart_dates || [yr(p.born) && 'b. ' + yr(p.born), yr(p.died) && 'd. ' + yr(p.died)].filter(Boolean).join(' · ');
-    return [d, p.erel ? p.erel.split(' · ')[0].replace('Elliot’s ', '') : p.relation, p.title].filter(Boolean).join(' · ');
+    return [d, p.erel ? p.erel.split(' · ')[0].replace('Bobby’s ', 'Her ') : p.relation, p.title].filter(Boolean).join(' · ');
   };
   const run = () => {
     if (!window.FAMILY_CHART) { loadChartData(); index = []; } else if (!index || !index.length) index = build();
