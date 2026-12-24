@@ -380,3 +380,11 @@
 :is(#a#b#c#d,html) body.quiet main #doc-archive [role=group] button{border-radius:6px!important;min-height:2.4rem!important;padding:.35rem .75rem!important;font-size:.9375rem!important;box-shadow:none!important;border-color:var(--n-line)}
 :is(#a#b#c#d,html) body.quiet main #doc-archive [role=group]>p{margin:.25rem 0 0!important;text-align:start!important}
 :is(#k,html) .pt li>span,:is(#k,html) .pt li small{background:var(--n-paper);position:relative}
+:is(#a#b#c#d,html) body.quiet main .st-chapter figure{max-width:18rem!important;margin:0!important;margin-inline-start:auto!important}
+@media(max-width:800px){:is(#a#b#c#d,html) body.quiet main .st-chapter figure{margin-inline-start:0!important;max-width:15rem!important}
+}
+:is(#a#b#c#d,html) body.quiet main #memorial .wrap{padding-inline:0!important}
+:is(#a#b#c#d,html) body.quiet .subnav :is(li,a){margin:0!important;padding-inline:0!important}
+:is(#a#b#c#d,html) body.quiet main .r-top{padding-bottom:0!important;margin-bottom:0!important;border-bottom:0!important}
+:is(#a#b#c#d,html) body.quiet main .jm-land{fill:#ebe6e9!important;stroke:#d6ced3!important}
+:is(#k,html)[data-theme="dark"] body.quiet main .jm-land{fill:#3a3036!important;stroke:#52454d!important}
