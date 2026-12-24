@@ -388,3 +388,5 @@
 :is(#a#b#c#d,html) body.quiet main .r-top{padding-bottom:0!important;margin-bottom:0!important;border-bottom:0!important}
 :is(#a#b#c#d,html) body.quiet main .jm-land{fill:#ebe6e9!important;stroke:#d6ced3!important}
 :is(#k,html)[data-theme="dark"] body.quiet main .jm-land{fill:#3a3036!important;stroke:#52454d!important}
+:is(#a#b#c#d,html) body:not(.quiet) :is(.l-he,[lang="he"]){font-family:inherit!important}
+:is(#a#b#c#d,html) body.quiet main p.orig-note{max-width:calc(var(--n-w) + 2*var(--n-g))!important;width:auto!important;margin:0 auto .75rem!important;padding-inline:var(--n-g)!important;text-align:start!important;font-size:.875rem!important;color:var(--n-soft)!important}
