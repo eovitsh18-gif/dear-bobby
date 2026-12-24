@@ -273,3 +273,5 @@ body.quiet main .pg-h{display:block!important}body.quiet main .h-sub{display:blo
 :is(#a#b#c#d,html) body.quiet main #memorial figure figcaption{margin-top:.25rem!important;text-align:start!important}
 :is(#a#b#c#d,html) body.quiet main>.subnav ul{padding-inline:0!important;width:calc(100% - 2*var(--n-g))!important;max-width:var(--n-w)!important;margin-inline:auto!important;box-sizing:border-box}
 @media(max-width:700px){:is(#a#b#c#d,html) body.quiet main #memorial .hd-fig,:is(#a#b#c#d,html) body.quiet main #memorial figure:first-of-type{width:100%!important;max-width:none!important;flex-direction:column!important}:is(#a#b#c#d,html) body.quiet main #memorial figure:first-of-type img{width:100%!important;max-width:none!important;height:auto!important}}
+html[data-lang="he"]:not(#a):not(#b):not(#c):not(#d) body.quiet main .mem-line:has(.mem-he) .mem-name{display:none!important}
+html[data-lang="he"]:not(#a):not(#b):not(#c):not(#d) body.quiet main .mem-he{font-weight:600!important;color:var(--n-ink)!important;font-size:1.0625rem!important}
