@@ -261,7 +261,7 @@
   })();
   var gens = el('div', 'ped-gens'); gens.setAttribute('aria-hidden', 'true'); vp.appendChild(gens);
   setTimeout(function () { buildGens(); mini.draw(); placeGens(); mini.view(); }, 0);
-  function genName(n) { return n === 0 ? 'Elliot’s row' : n === 1 ? 'Parents' : n === 2 ? 'Grandparents' : n === 3 ? 'Great-grandparents' : (n - 2) + '× great-grandparents'; }
+  function genName(n) { var g = ['Grandchildren', 'Children', 'Bobby', 'Her parents', 'Grandparents', 'Great-grandparents']; return g[n] || (n - 4) + '× great-grandparents'; }
   function buildGens() {
     gens.textContent = '';
     for (var d = minDepth; d <= maxDepth; d++) { var g = el('span', 'ped-gen', genName(d - minDepth)); g.dataset.d = d; gens.appendChild(g); }
