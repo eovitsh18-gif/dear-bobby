@@ -213,7 +213,9 @@
 :is(#k,html) body.quiet:not(.src-on) .conf,:is(#k,html) body.quiet:not(.src-on) sup.cite,:is(#k,html) body.quiet:not(.src-on) sup.cite-sep{display:none!important}
 :is(#k,html) body.quiet .conf,:is(#k,html) body.quiet sup.cite{margin-inline-start:.3em}
 :is(#k,html) body.quiet sup.cite-sep+sup.cite{margin-inline-start:0}
+:is(#k,html) body.quiet,:is(#k,html) body.quiet main{background:var(--n-paper)!important}
 :is(#k,html) body.quiet main{padding-top:0!important}
+:is(#k,html) body.quiet main .wrap{max-width:84rem!important;padding-inline:clamp(1rem,3vw,2rem)!important;margin-inline:auto!important;width:auto!important}
 :is(#k,html) body.quiet .n-head{padding-block:1.5rem 2.5rem}
 :is(#k,html) .src-tog{font:500 1.0625rem/1.4 var(--n-text);display:inline-flex;align-items:center;gap:.6rem;min-height:48px;cursor:pointer;color:var(--n-ink)}
 :is(#k,html) .src-tog input{width:22px;height:22px;accent-color:#b01f31}
