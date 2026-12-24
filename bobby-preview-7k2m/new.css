@@ -6,7 +6,7 @@ html[data-lang="he"]{--n-disp:"Frank Ruhl Libre","EB Garamond",serif;--n-text:"H
 html{scroll-padding-top:5.5rem}
 body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 .nx *,.nx *::before,.nx *::after,.nh *,.nf *{box-sizing:border-box}
-.nm ul,.nm ol{margin:0}
+:where(.nm) :where(ul,ol){margin:0}
 /* ---- header on every page ---- */
 .nh{position:sticky;top:0;z-index:60;background:var(--n-paper);border-bottom:1px solid var(--n-line);font-family:var(--n-text)}
 .nh-in{max-width:84rem;margin:0 auto;padding:.5rem clamp(1rem,3vw,2rem);display:flex;align-items:center;gap:clamp(.8rem,2vw,2rem);min-height:4.25rem}
@@ -68,7 +68,7 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 .n-v.lite .ic{width:52px;height:52px}
 /* ---- home ---- */
 .n-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;min-height:min(86vh,54rem);background:var(--n-blush)}
-.n-hero-t{padding:clamp(2rem,6vw,5.5rem) clamp(1.25rem,5vw,5rem);display:flex;flex-direction:column;justify-content:center;gap:1.5rem;padding-inline-start:max(clamp(1.25rem,5vw,5rem),calc((100vw - 84rem)/2 + 2rem))}
+.n-hero-t{padding:clamp(2rem,6vw,5.5rem) clamp(1.25rem,5vw,5rem);display:flex;flex-direction:column;justify-content:center;gap:1.5rem;padding-inline-start:max(clamp(1.25rem,5vw,5rem),calc((100vw - 84rem)/2 + 1.53rem))}
 .n-hero h1{font-size:clamp(3.5rem,7.4vw,7.25rem);line-height:1;white-space:nowrap}
 .n-hero h1 b{display:block;font-weight:500;color:var(--n-red)}
 .n-hero-p{position:relative;min-height:20rem}
@@ -94,6 +94,7 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 .n-fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.5rem,5vw,5rem);align-items:center}
 .n-fam>div{display:flex;flex-direction:column;gap:1.25rem;align-items:flex-start}
 @media(max-width:800px){.n-fam{grid-template-columns:1fr}}
+.nm img.n-wide{width:100%;height:min(80vh,46rem);object-fit:cover;object-position:50% 62%;border-radius:0}
 .n-love{text-align:center;background:var(--n-blush)}
 .nm .n-love h2,.nm .n-love p{text-align:center;margin-inline:auto}
 .nm .n-say p{text-align:center}
@@ -130,7 +131,9 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 .n-film{display:grid;gap:1.25rem;margin-top:clamp(2rem,5vw,4rem)}
 .n-film .bx{position:relative;background:#1b0f19;border-radius:4px;overflow:hidden;aspect-ratio:16/9}
 .n-film video{width:100%;height:100%;display:block;object-fit:contain;background:#1b0f19}
-.n-film .vd-play{position:absolute;inset:auto auto 1.5rem 1.5rem;margin:0;transform:none}
+.n-film .vd-play{position:absolute;inset:auto auto clamp(.75rem,2.5vw,1.75rem) clamp(.75rem,2.5vw,1.75rem);margin:0;transform:none;white-space:nowrap}
+.n-film .vd-play[hidden]{display:none}
+.n-btn svg{width:1.35rem;height:1.35rem;fill:currentColor;flex:none}
 .nm .n-cred{font-size:1rem;color:var(--n-soft);max-width:46em}
 /* ---- words ---- */
 .n-saywall{list-style:none;margin:0;padding:0}
@@ -152,6 +155,7 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 /* ---- messages ---- */
 .n-env{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:clamp(1rem,2vw,1.75rem)}
 .n-env li{position:relative;aspect-ratio:3/2;background:var(--n-blush);border-radius:4px;overflow:hidden;display:grid;place-items:end center;padding:1.25rem;text-align:center;font-family:var(--n-disp);font-size:1.75rem;line-height:1.15;color:var(--n-plum)}
+.n-env li.ask{background:transparent;box-shadow:inset 0 0 0 2px var(--n-line);place-items:center;font-size:1.25rem;font-family:var(--n-text);line-height:1.45;color:var(--n-ink)}.n-env li.ask b{display:block;font-family:var(--n-disp);font-weight:500;font-size:1.9rem;line-height:1.1;color:var(--n-plum);margin-bottom:.5rem}
 .n-env svg{position:absolute;inset:0;width:100%;height:100%}.n-env span{position:relative}
 .n-msgs{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1.5rem}
 /* ---- family history hub ---- */
