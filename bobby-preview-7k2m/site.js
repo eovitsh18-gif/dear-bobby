@@ -24,6 +24,20 @@
     }), { rootMargin: '-35% 0px -60% 0px' });
     links.forEach((a) => { const t = document.getElementById(a.hash.slice(1)); if (t) io.observe(t); });
   }
+  // a link into a folded part opens it
+  const openTo = () => { const e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (!e) return; let d = e.closest('details'), n = 0; while (d) { if (!d.open) { d.open = true; n++; } d = d.parentElement.closest('details'); } if (n) e.scrollIntoView(); };
+  addEventListener('hashchange', openTo); openTo();
+  // each yahrzeit shows the next date still ahead
+  const day = new Date(); day.setHours(0, 0, 0, 0);
+  $$('.yz-item').forEach((li) => {
+    const d = li.querySelector('.yz-data'), n = li.querySelector('.yz-next'); if (!d || !n) return;
+    const hit = d.dataset.next.split(';').map((x) => x.split('|')).find((x) => new Date(x[0] + 'T00:00') >= day); if (!hit) return;
+    const dt = new Date(hit[0] + 'T00:00'), en = n.querySelector('.l-en'), he = n.querySelector('.l-he');
+    en.querySelector('b').textContent = dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace(',', '');
+    en.querySelector('.muted').textContent = '(' + hit[1] + '; begins at sunset the evening before)';
+    he.querySelector('b').textContent = dt.toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    he.querySelector('.muted').textContent = '(' + hit[2] + '; מתחיל בשקיעה בערב שלפניו)';
+  });
   // sources and "confirmed / probable" labels: off until asked for, remembered
   const t = document.getElementById('src-tog');
   if (t) {

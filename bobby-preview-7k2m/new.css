@@ -73,7 +73,7 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 .n-hero h1{font-size:clamp(3.5rem,7.4vw,7.25rem);line-height:1;white-space:nowrap}
 .n-hero h1 b{display:block;font-weight:500;color:var(--n-red)}
 .n-hero-p{position:relative;min-height:20rem}
-.nm .n-hero-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:0}
+.n-hero-p figure{margin:0;position:absolute;inset:0}.n-hero-p figcaption{position:absolute;inset:auto 0 0;padding:3rem 1.25rem .9rem;background:linear-gradient(transparent,rgba(27,15,25,.62));color:#fff!important;font-size:1.0625rem;margin:0;max-width:none}.nm .n-hero-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:0}
 @media(max-width:860px){.n-hero{grid-template-columns:1fr;min-height:0}.n-hero-p{order:-1;min-height:0;aspect-ratio:1/1;max-height:62vh}.n-hero-t{padding:2rem 1.25rem 2.75rem}.n-hero h1{font-size:clamp(3.2rem,15.5vw,5.5rem)}}
 .n-faces{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;background:var(--n-paper);padding:3px 0 0;list-style:none;margin:0}
 .n-faces a{display:block;text-decoration:none;color:var(--n-ink);position:relative}
@@ -83,7 +83,7 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 @media(max-width:860px){.n-faces{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .n-doors{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem) clamp(1rem,2.2vw,2rem);list-style:none;margin:clamp(1.75rem,4vw,3rem) 0 0;padding:0}
 .n-doors li{grid-column:span 4}.n-doors li:nth-child(-n+2){grid-column:span 6}
-.n-doors a{display:block;color:inherit;text-decoration:none}
+.n-doors.three li:nth-child(n){grid-column:span 4}@media(max-width:700px){.n-doors.three li:nth-child(n){grid-column:1/-1}}.n-doors a{display:block;color:inherit;text-decoration:none}
 .n-doors .ph{display:block;overflow:hidden;border-radius:4px;aspect-ratio:4/3;background:var(--n-blush)}
 .nm .n-doors img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .n-doors a:hover img{transform:scale(1.03)}
@@ -125,7 +125,7 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 /* ---- photos ---- */
 .n-gal{padding-block:clamp(2rem,5vw,4rem);scroll-margin-top:8rem}
 .n-gal h2{margin-bottom:1.25rem}
-.n-just{display:flex;flex-wrap:wrap;gap:clamp(.6rem,1.2vw,1rem)}
+.nb{white-space:nowrap}.n-dec-t .n-ph figure{max-width:none}.nm .n-dec img{max-height:74vh;object-fit:cover;object-position:50% 28%}.n-just{display:flex;flex-wrap:wrap;gap:clamp(.6rem,1.2vw,1rem)}
 .n-just::after{content:"";flex-grow:1000}
 .n-just figure{margin:0;flex:var(--r) 1 calc(var(--r)*clamp(9.5rem,21vw,18rem));max-width:calc(var(--r)*26rem)}
 .nm .n-just img{aspect-ratio:var(--r);object-fit:cover}
@@ -139,6 +139,14 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 .n-film .vd-play[hidden]{display:none}
 .n-btn svg{width:1.35rem;height:1.35rem;fill:currentColor;flex:none}
 .nm .n-cred{font-size:1rem;color:var(--n-soft);max-width:46em}
+.n-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.75rem,2vw,1.5rem);max-width:46rem;margin:0 auto clamp(2rem,5vw,3.5rem)}.n-pair figure{margin:0}.nm .n-pair img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}.n-pair figcaption{font-family:var(--n-disp);font-size:clamp(1.5rem,3vw,2.1rem);color:var(--n-red)!important;text-align:center;max-width:none}
+.nm .n-love .n-120{font-family:"Frank Ruhl Libre",serif;font-size:clamp(2.2rem,5.5vw,3.75rem);line-height:1.2;color:var(--n-red);margin-top:2rem}
+/* ---- picture tree ---- */
+.ft{padding-bottom:clamp(1.5rem,4vw,3rem)}.nm .ft-row h2{font-size:clamp(1.5rem,2.6vw,2rem);text-align:center;color:var(--n-soft);margin:0 auto}.ft-row+.ft-row{margin-top:clamp(1.75rem,4vw,3rem);padding-top:clamp(1.75rem,4vw,3rem);border-top:1px solid var(--n-line)}
+.ft-row ul{list-style:none;margin:1.25rem 0 0;padding:0;display:flex;justify-content:center;align-items:center;gap:1.25rem clamp(1rem,5vw,4.5rem)}.ft-row li{margin:0;text-align:center;font-family:var(--n-disp);font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.15;color:var(--n-plum);flex:0 1 13rem}
+.nm .ft-row img{width:clamp(5.75rem,15vw,10.5rem);height:auto;aspect-ratio:1;border-radius:50%;display:block;margin:0 auto .7rem;object-fit:cover}.nm .ft-row .big img{width:clamp(8.5rem,24vw,17rem)}.ft-row .big{font-size:clamp(1.9rem,3.6vw,3rem);color:var(--n-red);flex-basis:18rem}
+@media(max-width:600px){.ft-row ul{gap:1rem .6rem;align-items:flex-start}.ft-row:nth-child(2) ul{align-items:center}}
+.nm .ft-more{padding-block:clamp(1.5rem,4vw,3rem) 1rem;border-top:1px solid var(--n-line)}.nm .ft-more h2{font-size:clamp(2rem,4vw,3.25rem)}
 /* ---- words ---- */
 .n-saywall{list-style:none;margin:0;padding:0}
 .n-saywall li{border-top:1px solid var(--n-line);padding:clamp(1.1rem,2.6vw,2rem) 0;font-family:var(--n-disp);font-size:clamp(1.9rem,5vw,4rem);line-height:1.08;color:var(--n-plum);text-wrap:balance}
@@ -173,13 +181,15 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 /* ---- deep pages keep styles.css; these quieten them ---- */
 .nh-crumb{font:500 1.0625rem/1.4 var(--n-text);max-width:84rem;margin:0 auto;padding:.75rem clamp(1rem,3vw,2rem) 0;display:flex;flex-wrap:wrap;gap:0 2rem;justify-content:space-between;align-items:center;min-height:56px}
 .nh-crumb a{color:var(--n-plum)}
-body.quiet:not(.src-on) .conf,body.quiet:not(.src-on) sup.cite,body.quiet:not(.src-on) sup.cite-sep{display:none!important}
+body.quiet:not(.src-on) :is(.st-conf,.src-fold,.lf-src,.st-dates,.st-recs,.r-pg,.mem-more,.yz-more,.yz-src,.ps-src,.src-only),body.quiet:not(.src-on) .conf,body.quiet:not(.src-on) sup.cite,body.quiet:not(.src-on) sup.cite-sep{display:none!important}
 body.quiet .conf,body.quiet sup.cite{margin-inline-start:.3em}body.quiet sup.cite-sep+sup.cite{margin-inline-start:0}
 body.quiet,body.quiet main{background:var(--n-paper)!important}body.quiet main{padding-top:0!important}body.quiet .ped-canvas{--fs-label:12px;--fs-small:15px;--fs-body:17px}body.quiet .ped-gens{--fs-label:12px;--fs-small:13px}body.quiet main h1{font-size:clamp(2.75rem,10vw,5rem)!important;line-height:1.05!important}body.quiet .reveal{opacity:1!important;transform:none!important}body.quiet main .eyebrow{display:none!important}body.quiet:not(.src-on) .conf-key{display:none!important}body.quiet main .wrap{max-width:84rem!important;padding-inline:clamp(1rem,3vw,2rem)!important;margin-inline:auto!important;width:auto!important}body.quiet .n-head{padding-block:1.5rem 2.5rem}
 .src-tog{font:500 1.0625rem/1.4 var(--n-text);display:inline-flex;align-items:center;gap:.6rem;min-height:48px;cursor:pointer;color:var(--n-ink)}
 .src-tog input{width:22px;height:22px;accent-color:#b01f31}
 .src-bar{max-width:84rem;margin:0 auto;padding:.4rem clamp(1rem,3vw,2rem) 0}
 /* search box is opened from Family History only */
+:is(.search-dlg){--paper:var(--n-paper);--ink:var(--n-ink);--card:var(--n-blush);--card-2:var(--n-blush);--rule:var(--n-line);--gold:var(--n-red);--gold-2:var(--n-red);--muted:var(--n-soft);--sepia:var(--n-plum);font-family:var(--n-text)}
+.search-dlg .sr-inner{border-radius:6px!important;font-family:var(--n-text)}.search-dlg .sr-n{font-family:var(--n-disp);font-size:1.5rem;color:var(--n-plum)}.search-dlg .sr-m{font-size:1.0625rem;color:var(--n-soft)}.search-dlg .sr-he{font-family:"Frank Ruhl Libre",serif;font-size:1.2rem;color:var(--n-soft)}.search-dlg .sr-av{font-family:var(--n-disp);font-size:1.35rem;color:var(--n-red)}.search-dlg .sr-head input{font-size:1.25rem;min-height:52px}.search-dlg .sr-hint{font-size:1.0625rem;color:var(--n-soft);padding:1rem 1rem 0}.search-dlg .sr-item{min-height:60px}
 @media print{.nh,.nf,.n-yrs{display:none}}
 @media(prefers-reduced-motion:reduce){.nm *{transition:none!important}}
 body.quiet .pn .pn-meta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}body.quiet .pn:has(.pn-sib) .pn-title{display:none}body.quiet .pn:has(.pn-hyd){padding-top:1.15rem}body.quiet .pn:has(.pn-sib){padding-bottom:1.05rem}body.quiet:not(.src-on) .ped-canvas .pn-dot{display:none!important}

@@ -29,7 +29,7 @@
   // grandchildren; wide screens also show two generations above her parents. Every box with more above it carries a
   // "▲ Show parents" button that opens one generation on that branch; "Every generation" (and Whole tree) opens it all.
   // A line opened by Find a person / a rabbi card is always drawn (lineSet), so a found person is never folded away.
-  var closeMode = true, closeOpen = {}, CLOSE_D = (window.innerWidth || 1000) < 760 ? 0 : 2;
+  var closeMode = true, closeOpen = {}, CLOSE_D = (window.innerWidth || 1000) < 760 ? 0 : 1;
   var all, nA, nB, sideStart, sideEnd, totalW, totalH, canvas, svg, notes = D.notes || [], rowH = H + GY;
   var vp = root.querySelector('.ped-viewport');
   var NS = 'http://www.w3.org/2000/svg';
@@ -182,7 +182,7 @@
       if (p.notable) { var nbb = el('span', 'pn-nbb', '★'); nbb.title = 'Notable rabbi'; b.appendChild(nbb); }
       if (p.memorial || p.hyd) { var h = el('span', 'pn-hyd', 'הי״ד'); h.lang = 'he'; h.title = 'Killed in the Holocaust'; b.appendChild(h); }
       var nsib = p.living ? 0 : siblingsOf(p).length;
-      if (nsib) { var sb = el('span', 'pn-sib', '+' + nsib + (nsib === 1 ? ' sibling' : ' siblings')); sb.title = nsib + ' brothers and sisters: tap for their families'; b.appendChild(sb); }
+      if (nsib) { var sb = el('span', 'pn-sib', '+' + nsib + (nsib === 1 ? ' sibling' : ' siblings')); sb.title = nsib + (nsib === 1 ? ' brother or sister' : ' brothers and sisters') + ': tap for the family'; b.appendChild(sb); }
       if (n.more) b.appendChild(el('span', 'pn-more', '▲ ' + n.more));
       if (n.up) {
         var ub = el('button', 'pn-up', '▲ ' + (n.up > 1 ? 'Show parents' : 'Show parent')); ub.type = 'button'; ub.dataset.up = p.id;
@@ -190,7 +190,7 @@
         ub.style.left = (n.x + (n.w || W) / 2) + 'px'; ub.style.top = (n.y - 40) + 'px';
         canvas.appendChild(ub);
       }
-      b.setAttribute('aria-label', (p.short || p.name) + (p.short && p.name && p.short !== p.name ? ' (' + p.name + ')' : '') + (n.rel && n.depth !== 0 ? ', ' + n.rel : '') + (meta ? ', ' + meta : '') + (p.confidence ? ', ' + p.confidence : '') + (n.more ? ', ' + n.more + ' more ancestors folded above' : '') + (nsib ? ', ' + nsib + ' brothers and sisters listed' : '') + '. Show details');
+      b.setAttribute('aria-label', (p.short || p.name) + (p.short && p.name && p.short !== p.name ? ' (' + p.name + ')' : '') + (n.rel && n.depth !== 0 ? ', ' + n.rel : '') + (meta ? ', ' + meta : '') + (p.confidence ? ', ' + p.confidence : '') + (n.more ? ', ' + n.more + ' more ancestors folded above' : '') + (nsib ? ', ' + nsib + (nsib === 1 ? ' brother or sister listed' : ' brothers and sisters listed') : '') + '. Show details');
       canvas.appendChild(b);
     });
 
@@ -561,24 +561,21 @@
     if (p.title) ht.appendChild(el('p', 'ps-title', p.title));
     head.appendChild(ht); body.appendChild(head);
     var tags = el('p', 'ps-tags');
-    tags.appendChild(el('span', 'conf conf-' + (p.confidence || 'possible'), p.confidence || 'not rated'));
+    tags.appendChild(el('span', 'ps-src conf conf-' + (p.confidence || 'possible'), p.confidence || 'not rated'));
     if (p.dl && !p.focus && p.id !== 'elliot') tags.appendChild(el('span', 'tag tag-dl', 'Direct line'));
     if (p.rb) tags.appendChild(el('span', 'tag tag-rb', 'Rabbi'));
     if (p.notable) tags.appendChild(el('span', 'tag tag-nb', '★ Notable rabbi'));
     if (p.memorial || p.hyd) tags.appendChild(el('span', 'tag tag-hyd', 'Holocaust victim'));
     if (p.collateral) tags.appendChild(el('span', 'tag', 'Wider family'));
     if (p.deep) tags.appendChild(el('span', 'tag', 'Old pedigree'));
-    if (p.living) tags.appendChild(el('span', 'tag', 'Living · name only'));
+    
     body.appendChild(tags);
     if (p.erel && !p.focus) body.appendChild(el('p', 'ps-erel', p.erel));
     if (p.link) body.appendChild(el('p', 'ps-nb-link', p.link));
     if (p.bio) body.appendChild(el('p', 'ps-nb-bio', p.bio));
     var dsp = dates(p); if (dsp && !p.living) body.appendChild(el('p', 'ps-dates', dsp + (p.place ? ' · ' + p.place : '')));
     var dl = el('dl', 'ps-dl');
-    row(dl, 'Also recorded as', p.also);
-    row(dl, 'Born', p.born);
-    row(dl, 'Died', p.died);
-    row(dl, 'Place', p.place);
+    var n0 = dl.childNodes.length; row(dl, 'Also recorded as', p.also); row(dl, 'Born', p.born); row(dl, 'Died', p.died); row(dl, 'Place', p.place); for (var i0 = n0; i0 < dl.childNodes.length; i0++) dl.childNodes[i0].classList.add('ps-src');
     if (!p.living) {
       if (p.collateral || !n) chipRow(dl, 'Parents', [p.father, p.mother].filter(function (x) { return x && byId[x]; }).map(function (x) { return byId[x]; }), id);
       var sp = spouseOf(p);
@@ -602,21 +599,20 @@
         det.appendChild(ul); body.appendChild(det);
       }
     }
-    if (p.note) body.appendChild(el('p', 'ps-note', p.note));
+    if (p.note) body.appendChild(el('p', 'ps-note' + (/Survived the Łódź|His name, Elimelech/.test(p.note) ? '' : ' ps-src'), p.note));
     if (p.book && p.book.length) {
       var bk = el('div', 'ps-book');
-      var bh = el('p', 'ps-book-h'); bh.appendChild(el('span', null, 'From Avigail’s book, Roots ')); bh.appendChild(el('span', 'conf conf-interview', 'family source (interview)')); bk.appendChild(bh);
+      var bh = el('p', 'ps-book-h'); bh.appendChild(el('span', null, 'From Avigail’s book, Roots ')); bh.appendChild(el('span', 'ps-src conf conf-interview', 'family source (interview)')); bk.appendChild(bh);
       var bul = el('ul');
-      p.book.forEach(function (b) { var li = el('li', b.conflict ? 'ps-conflict' : null, b.t + (b.p ? ' (Roots, p. ' + b.p + ')' : '')); bul.appendChild(li); });
+      p.book.forEach(function (b) { var li = el('li', b.conflict ? 'ps-conflict ps-src' : null, b.t + (b.p ? ' (p. ' + b.p + ')' : '')); bul.appendChild(li); });
       bk.appendChild(bul);
-      var rl = el('a', 'ps-book-link', 'Read it in “Roots” →'); rl.href = 'stories#roots' + (p.book_essay ? '-' + p.book_essay : ''); rl.addEventListener('click', function () { try { sheet.close(); } catch (e) {} });
+      var rl = el('a', 'ps-book-link', 'Read it in “Roots” →'); rl.href = 'roots#roots' + (p.book_essay ? '-' + p.book_essay : ''); rl.addEventListener('click', function () { try { sheet.close(); } catch (e) {} });
       bk.appendChild(rl); body.appendChild(bk);
     }
     if (p.memorial) body.appendChild(el('p', 'ps-note', 'Killed in the Holocaust; remembered on the family’s headstones. הי״ד'));
     else if (p.hyd) body.appendChild(el('p', 'ps-note', 'Killed in the Holocaust. הי״ד'));
     if (opt.dup) body.appendChild(el('p', 'ps-note', 'This ancestor is reached by two routes (cousins married, common in the old rabbinic families). The full line above is shown at the first place he or she appears.'));
-    body.appendChild(confBlock(p.confidence, p.confidence_note));
-    body.appendChild(srcLinks(p.sources));
+    [confBlock(p.confidence, p.confidence_note), srcLinks(p.sources)].forEach(function (x) { if (x) { (x.classList || { add: function () {} }).add('ps-src'); body.appendChild(x); } });
     if (n && n.more && !opt.dup) {
       var ob = el('button', 'ps-more', 'Open the ' + n.more + ' ancestors above (possible, from old pedigrees)'); ob.type = 'button';
       ob.addEventListener('click', function () { sheet.close(); expandAt(p.id); });
@@ -633,7 +629,7 @@
       var lbp = el('p'); lbp.appendChild(lb); body.appendChild(lbp);
     }
     if (p.geni) {
-      var g = el('a', 'ps-ext', 'View this profile on Geni ↗'); g.href = p.geni; g.target = '_blank'; g.rel = 'noopener noreferrer';
+      var g = el('a', 'ps-ext ps-src', 'View this profile on Geni ↗'); g.href = p.geni; g.target = '_blank'; g.rel = 'noopener noreferrer';
       var gp = el('p'); gp.appendChild(g); body.appendChild(gp);
     }
     var inner = sheet.querySelector('.ps-inner'); if (inner) inner.scrollTop = 0;

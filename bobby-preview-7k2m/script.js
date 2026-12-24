@@ -277,28 +277,31 @@
   const yr = (s) => { const m = /(\d{4})/.exec(s || ''); return m ? m[1] : ''; };
   const meta = (p) => {
     if (p.rec) return (isHe() ? 'הקלטה · ' : 'Recording · ') + p.rec.m;
-    if (p.living) return 'Living · name only';
+    if (p.living) { const b = (p.rel || '').split(' · '); return b.find((x) => /Henny’s|Elimelech’s/.test(x)) || b[0]; }
     const d = p.chart_dates || [yr(p.born) && 'b. ' + yr(p.born), yr(p.died) && 'd. ' + yr(p.died)].filter(Boolean).join(' · ');
-    return [d, p.erel ? p.erel.split(' · ')[0].replace('Bobby’s ', 'Her ') : p.relation, p.title].filter(Boolean).join(' · ');
+    return [d, p.erel ? p.erel.split(' · ')[0].replace('Bobby’s ', 'Her ') : (/CONFLICT|NOT a|\bper\b|Geni/.test(p.relation || '') ? '' : (p.relation || '').split(/ \(|; |\. /)[0])].filter(Boolean).join(' · ');
   };
   const run = () => {
     if (!window.FAMILY_CHART) { loadChartData(); index = []; } else if (!index || !index.length) index = build();
     const terms = fold(q.value).split(/\s+/).filter(Boolean);
     out.textContent = '';
-    if (!terms.length) { $('.sr-hint').hidden = false; return; }
+    if (!terms.length) { $('.sr-hint').hidden = false; const pre = ['henny','elimelech','roiza','rikki','daphna','shimshon-bender','esther-bender']; const by = {}; (index || []).forEach((x) => { by[x.p.id] = x; }); draw(pre.map((i) => by[i]).filter(Boolean)); return; }
     $('.sr-hint').hidden = true;
     const hits = index.filter((x) => terms.every((t) => x.hay.includes(t)))
       .map((x) => ({ ...x, score: (x.nm.startsWith(terms[0]) ? 4 : 0) + (x.nm.includes(terms[0]) ? 2 : 0) + (x.chart && !x.p.deep ? 1 : 0) + (x.p.rb ? 0.5 : 0) }))
       .sort((a, b) => b.score - a.score || a.p.name.localeCompare(b.p.name)).slice(0, 50);
     if (!index.length && !window.FAMILY_CHART) { const li = document.createElement('li'); li.className = 'sr-none'; li.textContent = isHe() ? 'טוען…' : 'Loading…'; out.appendChild(li); return; }
     if (!hits.length) { const li = document.createElement('li'); li.className = 'sr-none'; li.textContent = isHe() ? 'עדיין אין אף אחד בשם הזה.' : 'No one by that name yet.'; out.appendChild(li); return; }
+    draw(hits);
+  };
+  const draw = (hits) => {
     hits.forEach(({ p, chart }, i) => {
       const li = document.createElement('li'); li.setAttribute('role', 'option');
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sr-item' + (p.rb ? ' is-rb' : '') + (p.hyd || p.memorial ? ' is-hyd' : '');
       b.innerHTML = '<span class="sr-av"></span><span class="sr-t"><span class="sr-n"></span><span class="sr-m"></span></span><bdi class="he sr-he" lang="he" dir="rtl"></bdi>';
       b.querySelector('.sr-av').textContent = p.rec ? '♪' : (p.name.replace(/^(R[’']|Rabbi|Rav|the)\s+/i, '')[0] || '?').toUpperCase();
       b.querySelector('.sr-n').textContent = p.name + ((p.hyd || p.memorial) ? ' הי״ד' : '');
-      b.querySelector('.sr-m').textContent = meta(p) + (chart || p.rec ? '' : ' · wider family');
+      b.querySelector('.sr-m').textContent = meta(p) + (chart || p.rec ? '' : (meta(p) ? ' · ' : '') + 'wider family');
       b.querySelector('.sr-he').textContent = p.name_he || '';
       b.addEventListener('click', () => { dlg.close(); if (p.rec) { location.href = 'archive#rec-' + p.id; return; } if (window.benderFocus) window.benderFocus(p.id); else if (window.benderShowPerson) window.benderShowPerson(p.id); else location.href = 'tree#p/' + p.id; });
       li.appendChild(b); out.appendChild(li);
