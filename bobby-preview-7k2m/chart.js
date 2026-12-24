@@ -9,7 +9,7 @@
   root.classList.add('js'); root.classList.add('ped-closed');
 
   var byId = {}; D.people.forEach(function (p) { byId[p.id] = p; });
-  var W = 176, WD = 124, H = 112, GX = 16, GY = 40, SIDE_GAP = 56, NOTE_H = 0; // GY 64 → 40 (6 Nov 2026, Elliot 2:29: tighter rows, the chart fills the first screen)
+  var W = 176, WD = 124, H = 112, GX = 16, GY = 40, SIDE_GAP = 56, NOTE_H = 0; // GY 64 → 40 (6 Nov 2026, Elimelech 2:29: tighter rows, the chart fills the first screen)
   var nodes = {}, maxDepth = 0, minDepth = 0, cursor = 0;
 
   // ---------- relation labels ----------
@@ -128,7 +128,7 @@
     svg.setAttribute('width', totalW); svg.setAttribute('height', totalH);
     svg.setAttribute('viewBox', '0 0 ' + totalW + ' ' + totalH); svg.setAttribute('aria-hidden', 'true');
     svg.classList.add('ped-lines');
-    // generation bands (alternating tint), counted from Elliot's row
+    // generation bands (alternating tint), counted from Elimelech's row
     for (var dd = minDepth; dd <= maxDepth; dd++) {
       var band = el('div', 'ped-band' + ((dd - minDepth) % 2 ? ' odd' : '') + (dd === 0 ? ' focus-row' : ''));
       band.style.top = (yOf(dd) - GY / 2) + 'px'; band.style.height = rowH + 'px';
@@ -290,7 +290,7 @@
     var ns = Math.min(MAX, Math.max(MIN, s * f)); f = ns / s;
     tx = cx - (cx - tx) * f; ty = cy - (cy - ty) * f; s = ns; clamp(); apply(anim);
   }
-  // desktop (6 Nov 2026, Elliot 2:29): the viewport takes the chart's own shape, so the boxes fill the width (no empty sides);
+  // desktop (6 Nov 2026, Elimelech 2:29): the viewport takes the chart's own shape, so the boxes fill the width (no empty sides);
   // capped at 85% of the window, and left alone in full screen and on phones
   function sizeVp() {
     if (root.classList.contains('full') || vp.clientWidth < 1000) return;
@@ -636,7 +636,7 @@
     if (!sheet.open) { if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', ''); }
   }
 
-  // ---------- a line from Elliot up to any ancestor (the "Great rabbis" cards) ----------
+  // ---------- a line from Elimelech up to any ancestor (the "Great rabbis" cards) ----------
   function lineTo(id) {
     var from = 'henny'; if (!byId[from] || !byId[id]) return null;
     var prev = {}; prev[from] = null; var q = [from];
@@ -646,7 +646,7 @@
     }
     if (!(id in prev)) return null;
     var out = []; for (var c = id; c; c = prev[c]) out.unshift(c);
-    return out; // child (Elliot) first, ancestor last
+    return out; // child (Elimelech) first, ancestor last
   }
   function clearLine() {
     lineSet = {}; if (pathOn && pathOn.id === 'line') pathOn = null;
