@@ -441,6 +441,9 @@
 :is(#a#b#c#d,html) body.quiet .nh-lang,:is(#a#b#c#d,html) body.quiet .nh-lang *{font-family:var(--n-text)!important}
 :is(#a#b#c#d,html) body.quiet .pn[data-id="elliot"]{background:var(--n-tint)!important;border:1px solid var(--n-line)!important}
 :is(#a#b#c#d,html) body.quiet main figcaption{margin-top:.5rem!important}
-:is(#a#b#c#d,html) body.quiet main .tree-parents{padding-inline:0!important;max-width:calc(var(--n-w))!important}
+:is(#a#b#c#d,html) body.quiet main .tree-parents{padding-inline:var(--n-g)!important;max-width:calc(var(--n-w) + 2*var(--n-g))!important}
 :is(#a#b#c#d,html) body.quiet main #memorial figure figcaption{margin-top:.25rem!important;text-align:start!important}
 :is(#a#b#c#d,html) body.quiet main>.subnav ul{padding-inline:0!important;width:calc(100% - 2*var(--n-g))!important;max-width:var(--n-w)!important;margin-inline:auto!important;box-sizing:border-box}
+@media(max-width:700px){:is(#a#b#c#d,html) body.quiet main #memorial .hd-fig,:is(#a#b#c#d,html) body.quiet main #memorial figure:first-of-type{width:100%!important;max-width:none!important;flex-direction:column!important}
+:is(#a#b#c#d,html) body.quiet main #memorial figure:first-of-type img{width:100%!important;max-width:none!important;height:auto!important}
+}
