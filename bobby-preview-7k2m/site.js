@@ -24,6 +24,21 @@
     }), { rootMargin: '-35% 0px -60% 0px' });
     links.forEach((a) => { const t = document.getElementById(a.hash.slice(1)); if (t) io.observe(t); });
   }
+  // the greetings: one tap plays, and the next follows by itself
+  const dg = document.querySelector('.ms-d');
+  if (dg) {
+    const bs = $$('.ms button'), v = dg.querySelector('video'); let at = 0;
+    const play = (i) => {
+      at = (i + bs.length) % bs.length; const b = bs[at];
+      dg.querySelector('.top p').innerHTML = [...b.children].filter((x) => x.nodeName === 'SPAN' && !x.classList.contains('f')).map((x) => x.outerHTML).join('');
+      b.classList.add('seen'); v.src = b.dataset.v; if (!dg.open) dg.showModal(); v.play().catch(() => {});
+    };
+    bs.forEach((b, i) => b.addEventListener('click', () => play(i)));
+    document.querySelector('.ms-all').addEventListener('click', () => play(0));
+    dg.querySelector('.nxt').addEventListener('click', () => play(at + 1)); dg.querySelector('.prv').addEventListener('click', () => play(at - 1));
+    v.addEventListener('ended', () => { if (at + 1 < bs.length) play(at + 1); else dg.close(); });
+    dg.querySelector('.cls').addEventListener('click', () => dg.close()); dg.addEventListener('close', () => { v.pause(); bs[at].focus(); });
+  }
   // a link into a folded part opens it
   const openTo = () => { const e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (!e) return; let d = e.closest('details'), n = 0; while (d) { if (!d.open) { d.open = true; n++; } d = d.parentElement.closest('details'); } if (n) e.scrollIntoView(); };
   addEventListener('hashchange', openTo); openTo();
