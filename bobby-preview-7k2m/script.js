@@ -301,7 +301,7 @@
       const li = document.createElement('li'); li.setAttribute('role', 'option');
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sr-item' + (p.rb ? ' is-rb' : '') + (p.hyd || p.memorial ? ' is-hyd' : '');
       b.innerHTML = '<span class="sr-av"></span><span class="sr-t"><span class="sr-n"></span><span class="sr-m"></span></span><bdi class="he sr-he" lang="he" dir="rtl"></bdi>';
-      b.querySelector('.sr-av').textContent = p.rec ? '♪' : (p.name.replace(/^(R[’']|Rabbi|Rav|the)\s+/i, '')[0] || '?').toUpperCase();
+      b.querySelector('.sr-av').textContent = p.rec ? '♪' : (({ henny: 'B', elimelech: 'M' })[p.id] || p.name.replace(/^(R[’']|Rabbi|Rav|the)\s+/i, '')[0] || '?').toUpperCase();
       b.querySelector('.sr-n').textContent = (['henny','elimelech','roiza'].includes(p.id) && p.short ? p.short : p.name) + ((p.hyd || p.memorial) ? ' הי״ד' : '');
       b.querySelector('.sr-m').textContent = meta(p) + (chart || p.rec ? '' : (meta(p) ? ' · ' : '') + 'wider family');
       b.querySelector('.sr-he').textContent = p.name_he || '';
@@ -569,8 +569,8 @@
     let i = 0, links = all, opener = null;
     const he = () => html.dataset.lang === 'he';
     const labels = () => {
-      $('.lb-prev', lb).setAttribute('aria-label', he() ? 'התמונה הקודמת' : 'Previous photo');
-      $('.lb-next', lb).setAttribute('aria-label', he() ? 'התמונה הבאה' : 'Next photo');
+      $('.lb-prev', lb).setAttribute('aria-label', he() ? 'התמונה הבאה' : 'Previous photo');
+      $('.lb-next', lb).setAttribute('aria-label', he() ? 'התמונה הקודמת' : 'Next photo');
       $('.lb-close', lb).setAttribute('aria-label', he() ? 'סגירת מציג התמונות' : 'Close the photo viewer');
       lb.setAttribute('aria-label', he() ? 'מציג התמונות' : 'Photo viewer');
     };
@@ -582,7 +582,7 @@
       lb.classList.remove('zoomed'); img.classList.add('fading');
       img.onload = () => img.classList.remove('fading');
       img.src = a.getAttribute('href'); img.alt = a.querySelector('img')?.alt || '';
-      cap.textContent = a.dataset.caption || a.closest('figure')?.querySelector('figcaption')?.textContent || '';
+      { const fc = a.closest('figure')?.querySelector('figcaption'), hs = he() && fc && fc.querySelector('.l-he'); cap.textContent = hs ? hs.textContent : (a.dataset.caption || fc?.textContent || ''); cap.dir = cnt.dir = hs ? 'rtl' : (he() ? 'auto' : 'ltr'); if (he()) cnt.dir = 'rtl'; }
       cnt.textContent = links.length > 1 ? (he() ? `${i + 1} מתוך ${links.length}` : `${i + 1} of ${links.length}`) : '';
       lb.classList.toggle('single', links.length < 2);
       if (links.length > 1) { pre(i + 1); pre(i - 1); }
@@ -593,19 +593,19 @@
       lb.showModal(); html.classList.add('lb-on'); $('.lb-close', lb).focus({ preventScroll: true });
     }));
     $('.lb-close', lb).addEventListener('click', () => lb.close());
-    $('.lb-prev', lb).addEventListener('click', () => show(i - 1));
-    $('.lb-next', lb).addEventListener('click', () => show(i + 1));
+    $('.lb-prev', lb).addEventListener('click', () => show(i - (he() ? -1 : 1)));
+    $('.lb-next', lb).addEventListener('click', () => show(i + (he() ? -1 : 1)));
     img.addEventListener('click', () => lb.classList.toggle('zoomed'));
     lb.addEventListener('click', (e) => { if (e.target === lb || e.target === stage || e.target.tagName === 'FIGURE') lb.close(); });
     lb.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - (he() ? -1 : 1)); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + (he() ? -1 : 1)); }
       else if (e.key === 'Home') { e.preventDefault(); show(0); }
       else if (e.key === 'End') { e.preventDefault(); show(links.length - 1); }
     });
     let x0 = null, y0 = 0, t0 = 0;
     lb.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 && !lb.classList.contains('zoomed') ? e.touches[0].clientX : null; y0 = e.touches[0]?.clientY || 0; t0 = Date.now(); }, { passive: true });
-    lb.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) && Date.now() - t0 < 800) show(dx > 0 ? i - 1 : i + 1); });
+    lb.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) && Date.now() - t0 < 800) show((dx > 0) !== he() ? i - 1 : i + 1); });
     lb.addEventListener('close', () => {
       img.removeAttribute('src'); lb.classList.remove('zoomed'); html.classList.remove('lb-on');
       if (opener && opener.isConnected) opener.focus({ preventScroll: true }); opener = null;

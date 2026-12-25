@@ -44,6 +44,8 @@
   // a link into a folded part opens it
   const openTo = () => { const e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (!e) return; let d = e.closest('details'), n = 0; while (d) { if (!d.open) { d.open = true; n++; } d = d.parentElement.closest('details'); } if (n) e.scrollIntoView(); };
   addEventListener('hashchange', openTo); openTo();
+  // photos above can still be loading when a link lands: settle on the right place once, unless the reader has already moved
+  { let moved = !location.hash || /^#(ph|dc|p\/|rec|tr)/.test(location.hash); ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((k) => addEventListener(k, () => { moved = true; }, { once: true, passive: true })); const settle = () => { const e = !moved && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (e) e.scrollIntoView({ behavior: 'auto' }); }; addEventListener('load', () => { setTimeout(settle, 60); setTimeout(settle, 700); }); }
   // each yahrzeit shows the next date still ahead
   const day = new Date(); day.setHours(0, 0, 0, 0);
   $$('.yz-item').forEach((li) => {

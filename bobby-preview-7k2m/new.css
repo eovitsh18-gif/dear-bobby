@@ -99,7 +99,7 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 .n-yrs ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(1.1rem,2.6vw,2.25rem);overflow-x:auto;scrollbar-width:none}
 .n-yrs a{display:block;padding:.7rem 0;font-size:.9375rem;font-weight:500;color:var(--n-soft);text-decoration:none;white-space:nowrap}
 .n-yrs a:hover{color:var(--n-ink)}.n-yrs a.on{color:var(--n-red);font-weight:600;box-shadow:inset 0 -2px 0 var(--n-red)}
-.l-dec{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,7.4fr);gap:1.5rem clamp(2rem,4.5vw,4rem);align-items:start;padding-block:clamp(2.25rem,4.5vw,3.5rem);border-bottom:1px solid var(--n-line);scroll-margin-top:6.5rem}
+.l-dec{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,7.4fr);gap:1.5rem clamp(2rem,4.5vw,4rem);align-items:start;padding-block:clamp(2.25rem,4.5vw,3.5rem);border-bottom:1px solid var(--n-line);scroll-margin-top:0}
 .l-dec:last-of-type{border:0}
 .nm .l-dec h2{font-size:clamp(2rem,3.4vw,2.75rem);color:var(--n-red);line-height:1}.nm .n-where{font-size:.9375rem;color:var(--n-soft);margin-top:.35rem}
 .l-t>p+p,.l-t>.n-where+p{margin-top:.85rem}.l-t .n-v{margin-top:.6rem}.l-t p+.n-v{margin-top:1.25rem}.l-t .n-more{margin-top:1rem;font-size:.9375rem;font-weight:600}.n-more a{text-decoration:none}.n-more a:hover{text-decoration:underline}
@@ -107,7 +107,7 @@ body.nx{background:var(--n-paper);color:var(--n-ink);margin:0;overflow-x:clip}
 .nm .l-row img{aspect-ratio:var(--r);object-fit:cover}
 @media(max-width:800px){.l-dec{grid-template-columns:1fr}.l-row.one figure{width:100%}}
 /* ---- photos ---- */
-.n-gal{padding-top:clamp(1.75rem,3.5vw,2.5rem);scroll-margin-top:6.5rem}.n-gal h2{margin-bottom:.9rem}.n-gal h2 small{font:400 .9375rem var(--n-text);color:var(--n-soft);margin-inline-start:.6rem;letter-spacing:0}
+.n-gal{padding-top:clamp(1.75rem,3.5vw,2.5rem);scroll-margin-top:0}.n-gal h2{margin-bottom:.9rem}.n-gal h2 small{font:400 .9375rem var(--n-text);color:var(--n-soft);margin-inline-start:.6rem;letter-spacing:0}
 .n-just{display:flex;flex-wrap:wrap;gap:8px}.n-just::after{content:"";flex-grow:1000}
 .n-just figure{position:relative;flex:var(--r) 1 calc(var(--r)*clamp(8.5rem,17vw,13.5rem));max-width:calc(var(--r)*20rem);overflow:hidden;border-radius:2px}
 .nm .n-just img{aspect-ratio:var(--r);object-fit:cover;transition:transform .35s}.n-just a:hover img{transform:scale(1.02)}
