@@ -35,7 +35,7 @@
 
   // ---------- share & print ----------
   $('#share-btn')?.addEventListener('click', async () => {
-    const data = { title: document.title, text: 'Dear Bobby', url: location.href.split('#')[0] };
+    const data = { title: document.title, text: 'Our Dear Bobby', url: location.href.split('#')[0] };
     try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(data.url); toast('Link copied'); } catch (_) { prompt('Copy this link', data.url); }
   });
