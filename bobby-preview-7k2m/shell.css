@@ -472,9 +472,9 @@
 :is(#k,html) .nd-b svg,:is(#k,html) .ns-b svg{width:.75rem;height:.75rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 :is(#k,html) .nd-b:hover,:is(#k,html) .nd-li.open>.nd-b{color:var(--n-red)}
 :is(#k,html) .nd-li.open>.nd-b svg,:is(#k,html) .ns-b[aria-expanded="true"] svg{transform:rotate(180deg)}
-:is(#k,html) .nd{display:none;position:absolute;top:calc(100% - .375rem);inset-inline-start:-1.125rem;z-index:70;min-width:15rem;padding:.625rem 0;background:var(--n-card);border:1px solid var(--n-line);border-radius:8px;box-shadow:0 14px 34px rgba(60,30,50,.14)}
+:is(#k,html) .nd{display:none;position:absolute;top:100%;inset-inline-start:-1.125rem;z-index:70;min-width:15rem;padding:.625rem 0;background:var(--n-card);border:1px solid var(--n-line);border-top:0;border-radius:0 0 8px 8px;box-shadow:0 18px 30px rgba(60,30,50,.14)}
 :is(#k,html) .nd-li.open>.nd{display:block}
-:is(#k,html) .nh-nav .nd ul{display:block;margin:0;padding:0}
+:is(#k,html) .nh-nav .nd ul{display:block;margin:0;padding:0;gap:0}
 :is(#k,html) .nh-nav .nd a{display:block;height:auto;padding:.5rem 1.125rem;font-size:.9375rem;line-height:1.35;font-weight:400;color:var(--n-ink);box-shadow:none;white-space:normal}
 :is(#k,html) .nh-nav .nd a:hover,:is(#k,html) .nh-nav .nd a:focus-visible{background:var(--n-tint);color:var(--n-red)}
 :is(#k,html) .nh-nav .nd a.on{color:var(--n-red);font-weight:600}

@@ -287,9 +287,9 @@ html[data-lang="he"]:not(#a):not(#b):not(#c):not(#d) body.quiet main .mem-he{fon
 .nd-b{display:grid;place-items:center;width:1.5rem;height:2.75rem;margin-inline:.05rem -.35rem;padding:0;border:0;background:none;color:var(--n-soft);cursor:pointer;border-radius:6px}
 .nd-b svg,.ns-b svg{width:.75rem;height:.75rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 .nd-b:hover,.nd-li.open>.nd-b{color:var(--n-red)}.nd-li.open>.nd-b svg,.ns-b[aria-expanded="true"] svg{transform:rotate(180deg)}
-.nd{display:none;position:absolute;top:calc(100% - .375rem);inset-inline-start:-1.125rem;z-index:70;min-width:15rem;padding:.625rem 0;background:var(--n-card);border:1px solid var(--n-line);border-radius:8px;box-shadow:0 14px 34px rgba(60,30,50,.14)}
+.nd{display:none;position:absolute;top:100%;inset-inline-start:-1.125rem;z-index:70;min-width:15rem;padding:.625rem 0;background:var(--n-card);border:1px solid var(--n-line);border-top:0;border-radius:0 0 8px 8px;box-shadow:0 18px 30px rgba(60,30,50,.14)}
 .nd-li.open>.nd{display:block}
-.nh-nav .nd ul{display:block;margin:0;padding:0}
+.nh-nav .nd ul{display:block;margin:0;padding:0;gap:0}
 .nh-nav .nd a{display:block;height:auto;padding:.5rem 1.125rem;font-size:.9375rem;line-height:1.35;font-weight:400;color:var(--n-ink);box-shadow:none;white-space:normal}
 .nh-nav .nd a:hover,.nh-nav .nd a:focus-visible{background:var(--n-tint);color:var(--n-red)}
 .nh-nav .nd a.on{color:var(--n-red);font-weight:600}
