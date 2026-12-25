@@ -270,7 +270,7 @@
   let recIdx = []; try { recIdx = JSON.parse($('#recs-idx')?.textContent || '[]'); } catch (_) {}
   const build = () => {
     const D = window.FAMILY_CHART; if (!D) return [];
-    const recHits = recIdx.map((r) => ({ p: { id: r.id, name: r.n, name_he: r.he, rec: r }, chart: false, hay: fold(r.h), nm: fold(r.n + ' ' + r.he) }));
+    const recHits = [].map((r) => ({ p: { id: r.id, name: r.n, name_he: r.he, rec: r }, chart: false, hay: fold(r.h), nm: fold(r.n + ' ' + r.he) }));
     const inChart = new Set(D.inChart || []);
     return recHits.concat(D.people.map((p) => ({ p, chart: inChart.has(p.id), hay: fold([p.name, p.short, p.also, p.name_he, p.title, p.place, p.relation, p.spouse_name, (p.hyd || p.memorial) ? 'הי״ד hyd holocaust' : '', p.rb ? 'rabbi' : ''].filter(Boolean).join(' | ')), nm: fold(p.name + ' ' + (p.name_he || '')) })));
   };
@@ -285,13 +285,14 @@
     if (!window.FAMILY_CHART) { loadChartData(); index = []; } else if (!index || !index.length) index = build();
     const terms = fold(q.value).split(/\s+/).filter(Boolean);
     out.textContent = '';
-    if (!terms.length) { $('.sr-hint').hidden = false; const pre = ['henny','elimelech','roiza','rikki','daphna','shimshon-bender','esther-bender']; const by = {}; (index || []).forEach((x) => { by[x.p.id] = x; }); draw(pre.map((i) => by[i]).filter(Boolean)); return; }
+    if (!terms.length) { $('#search-more').textContent = ''; $('#sr-ph').hidden = false; $('.sr-hint').hidden = false; const pre = ['henny','elimelech','roiza','rikki','daphna','shimshon-bender','esther-bender']; const by = {}; (index || []).forEach((x) => { by[x.p.id] = x; }); draw(pre.map((i) => by[i]).filter(Boolean)); return; }
     $('.sr-hint').hidden = true;
     const hits = index.filter((x) => terms.every((t) => x.hay.includes(t)))
       .map((x) => ({ ...x, score: (x.nm.startsWith(terms[0]) ? 4 : 0) + (x.nm.includes(terms[0]) ? 2 : 0) + (x.chart && !x.p.deep ? 1 : 0) + (x.p.rb ? 0.5 : 0) }))
-      .sort((a, b) => b.score - a.score || a.p.name.localeCompare(b.p.name)).slice(0, 50);
-    if (!index.length && !window.FAMILY_CHART) { const li = document.createElement('li'); li.className = 'sr-none'; li.textContent = isHe() ? 'טוען…' : 'Loading…'; out.appendChild(li); return; }
-    if (!hits.length) { const li = document.createElement('li'); li.className = 'sr-none'; li.textContent = isHe() ? 'עדיין אין אף אחד בשם הזה.' : 'No one by that name yet.'; out.appendChild(li); return; }
+      .sort((a, b) => b.score - a.score || a.p.name.localeCompare(b.p.name)).slice(0, window.siteFind && !window.siteFind.all ? 6 : 50); const more = window.siteFind ? window.siteFind(terms, index.filter((x) => terms.every((t) => x.hay.includes(t))).length) : 0; $('#sr-ph').hidden = !hits.length;
+    if (!index.length && !window.FAMILY_CHART && !more) { const li = document.createElement('li'); li.className = 'sr-none'; li.textContent = isHe() ? 'טוען…' : 'Loading…'; out.appendChild(li); return; }
+    if (!hits.length && more) return;
+    if (!hits.length) { const li = document.createElement('li'); li.className = 'sr-none'; li.textContent = isHe() ? 'לא נמצא דבר. נסו מילה אחרת.' : 'Nothing found. Try another word.'; out.appendChild(li); return; }
     draw(hits);
   };
   const draw = (hits) => {
