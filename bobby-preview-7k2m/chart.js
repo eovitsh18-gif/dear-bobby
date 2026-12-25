@@ -417,7 +417,7 @@
 
   // ---------- featured lines ("Path to the Mishpat Tzedek") ----------
   function wholeView() { var b = nodes.henny; if (!b) return fit(); var vw = vpW(), vh = vp.clientHeight; s = vw < 700 ? 0.7 : 0.62;
-    tx = vw / 2 - (b.x + (b.w || W) / 2) * s; ty = vh - (b.y + H + 24) * s; clamp(); apply(1); }
+    var mx = vw < 700 || !nodes.elimelech || !nodes.roiza ? b.x + (b.w || W) / 2 : (nodes.elimelech.x + nodes.roiza.x + W) / 2; tx = vw / 2 - mx * s; ty = vh - (b.y + H + 24) * s; clamp(); apply(1); }
   function centerOn(n, sc) {
     var vw = vpW(), vh = vp.clientHeight; s = sc || s;
     tx = vw / 2 - (n.x + (n.w || W) / 2) * s; ty = vh / 2 - (n.y + H / 2) * s; clamp(); apply(1);

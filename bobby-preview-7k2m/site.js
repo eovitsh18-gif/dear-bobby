@@ -21,9 +21,13 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       links.forEach((a) => { const on = a.hash === '#' + e.target.id; a.classList.toggle('on', on); if (on) { a.setAttribute('aria-current', 'true'); const u = a.closest('ul'); u.scrollTo({ left: a.offsetLeft - u.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' }); } else a.removeAttribute('aria-current'); });
-    }), { rootMargin: '-35% 0px -60% 0px' });
+    }), { rootMargin: `-130px 0px -${Math.max(innerHeight - 150, 0)}px 0px` });
     links.forEach((a) => { const t = document.getElementById(a.hash.slice(1)); if (t) io.observe(t); });
   }
+  // one film or recording at a time
+  document.addEventListener('play', (e) => { $$('video,audio').forEach((m) => { if (m !== e.target && !m.paused) m.pause(); }); }, true);
+  // the look, at the foot of every page
+  $$('[data-dark]').forEach((b) => { const m = () => b.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark')); m(); document.addEventListener('bf-theme', m); b.addEventListener('click', () => document.getElementById('theme-toggle').click()); });
   // films: the picture is the play button
   $$('.f-bx').forEach((b) => { const v = b.querySelector('video'), g = b.querySelector('.f-go'); v.controls = false; g.addEventListener('click', () => { g.hidden = true; v.controls = true; v.play().catch(() => {}); v.focus(); }); v.addEventListener('ended', () => { g.hidden = false; v.controls = false; }); });
   // the greetings: one tap plays, and the next follows by itself
@@ -75,7 +79,7 @@
   const mark = (box) => {
     let best = null, top = -Infinity; const as = $$('a', box).filter((a) => pathOf(a) === here && a.hash.length > 1);
     $$('a.on', box).forEach((a) => a.classList.remove('on'));
-    as.forEach((a) => { const t = document.getElementById(a.hash.slice(1)); if (!t) return; const y = t.getBoundingClientRect().top; if (y < innerHeight * .4 && y > top) { top = y; best = a; } });
+    as.forEach((a) => { const t = document.getElementById(a.hash.slice(1)); if (!t) return; const y = t.getBoundingClientRect().top; if (y < Math.min(innerHeight * .4, 200) && y > top) { top = y; best = a; } });
     if (best) best.classList.add('on');
   };
   const shut = (but) => lis.forEach((l) => { if (l !== but && l.classList.contains('open')) { l.classList.remove('open'); l.querySelector('.nd-b').setAttribute('aria-expanded', 'false'); } });
@@ -107,14 +111,14 @@
     sheet.querySelector('.ns-find').addEventListener('click', () => document.querySelector('[data-menu-btn]').click());
   }
   // ---------- search everything: photos, stories, her words, papers (find.js loads when the search opens) ----------
-  const fold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05C7]/g, '').replace(/ł/g, 'l').replace(/[״׳"'’`„”“]/g, '').toLowerCase();
+  const fold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05C7]/g, '').replace(/[łŁ]/g, 'l').replace(/[״׳"'’`„”“]/g, '').toLowerCase();
   const sq = document.getElementById('search-q'), more = document.getElementById('search-more'); let F = null;
   const GR = [['p', 'Go to', 'מעבר אל', 6], ['f', 'Photos', 'תמונות', 12], ['s', 'Stories', 'סיפורים', 6], ['w', 'Her words', 'המילים שלה', 4], ['r', 'Recordings', 'הקלטות', 5], ['d', 'Documents', 'מסמכים', 5]];
   let allOf = '';
   const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
   const again = () => sq.dispatchEvent(new Event('input'));
   if (sq && more) {
-    $$('[data-open-search]').forEach((b) => b.addEventListener('click', () => { allOf = ''; if (F || document.getElementById('find-js')) return; const s = el('script'); s.id = 'find-js'; s.src = 'find.js?v=302ed21d'; s.onload = () => { F = window.SITE_FIND.map((r) => ({ r, nm: fold(r[1] + ' ' + r[2]), hay: fold((r[0] === 'p' ? [r[1], r[2]] : [r[1], r[2], r[5], r[6], r[7]]).join(' | ')) })); again(); }; document.head.append(s); }));
+    $$('[data-open-search]').forEach((b) => b.addEventListener('click', () => { allOf = ''; if (F || document.getElementById('find-js')) return; const s = el('script'); s.id = 'find-js'; s.src = 'find.js?v=50f753cc'; s.onload = () => { F = window.SITE_FIND.map((r) => ({ r, nm: fold(r[1] + ' ' + r[2]), hay: fold((r[0] === 'p' ? [r[1], r[2]] : [r[1], r[2], r[5], r[6], r[7]]).join(' | ')) })); again(); }; document.head.append(s); }));
     let last = '';
     window.siteFind = (terms, people) => {
       const key = terms.join(' '); if (key !== last) { allOf = ''; last = key; window.siteFind.all = false; }
@@ -122,9 +126,10 @@
       if (people > 4 && !window.siteFind.all) { const b = el('button', 'sr-more', he ? `כל ${people} האנשים` : `All ${people} people`); b.type = 'button'; b.addEventListener('click', () => { window.siteFind.all = true; again(); }); more.append(b); }
       if (!F) return total;
       const at = (hay, t) => { const i = hay.indexOf(t); return i >= 0 && (t.length > 2 || i === 0 || /[\s|(]/.test(hay[i - 1])); };
+      const word = (hay, t) => { let n = 0, i = -1; while ((i = hay.indexOf(t, i + 1)) >= 0) if (i === 0 || /[\s|(\-–]/.test(hay[i - 1])) n++; return n; };
       const hits = F.filter((x) => terms.every((t) => at(x.hay, t)));
       GR.forEach(([k, en, h, n]) => {
-        const g = hits.filter((x) => x.r[0] === k).map((x) => ({ ...x, s: terms.filter((t) => at(x.nm, t)).length })).sort((a, b) => b.s - a.s); if (!g.length) return; total += g.length;
+        const g = hits.filter((x) => x.r[0] === k).map((x) => ({ ...x, s: terms.filter((t) => at(x.nm, t)).length * 10 + terms.filter((t) => word(x.nm, t)).length * 5 + Math.min(4, terms.reduce((n, t) => n + word(x.hay, t), 0)) })).sort((a, b) => b.s - a.s); if (!g.length) return; total += g.length;
         more.append(el('p', 'sr-h', (he ? h : en) + (g.length > n ? ` (${g.length})` : '')));
         const ul = el('ul', k === 'f' ? 'sr-ph' : 'sr-li');
         g.slice(0, allOf === k ? 999 : n).forEach(({ r }) => {
