@@ -449,3 +449,10 @@
 }
 :is(#k,html)[data-lang="he"]:not(#a):not(#b):not(#c):not(#d) body.quiet main .mem-line:has(.mem-he) .mem-name{display:none!important}
 :is(#k,html)[data-lang="he"]:not(#a):not(#b):not(#c):not(#d) body.quiet main .mem-he{font-weight:600!important;color:var(--n-ink)!important;font-size:1.0625rem!important}
+:is(#k,html) .nh-brand{white-space:nowrap}
+@media (max-width:430px){:is(#k,html) .nh-in .nh-brand{font-size:1.1875rem}
+}
+@media (max-width:385px){:is(#k,html) .nh-in .nh-brand{font-size:1.0625rem}
+:is(#k,html) .nh-in .nh-tools{gap:.25rem}
+:is(#k,html) .nh-in .nh-b{padding-inline:.55rem}
+}
