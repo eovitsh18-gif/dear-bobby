@@ -556,3 +556,4 @@
 :is(#a#b#c#d,html) body .ped:not(.full) .ped-search{display:none}
 @media(max-width:1040px){:is(#a#b#c#d,html) body .ped-mini{display:none}
 }
+:is(#a#b#c#d,html) .search-dlg .is-hyd .sr-av{color:#fff!important}

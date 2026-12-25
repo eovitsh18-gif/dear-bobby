@@ -348,3 +348,5 @@ html[data-lang="he"] .nh-nav .nd ul.nd-g{grid-template-columns:repeat(2,1fr)}
 :is(#a#b#c#d,html) body .ped:not(.full) .ped-zoom button+button{border-top:0;border-inline-start:1px solid var(--n-line)}
 :is(#a#b#c#d,html) body .ped:not(.full) .ped-search{display:none}
 @media(max-width:1040px){:is(#a#b#c#d,html) body .ped-mini{display:none}}
+
+:is(#a#b#c#d,html) .search-dlg .is-hyd .sr-av{color:#fff!important}

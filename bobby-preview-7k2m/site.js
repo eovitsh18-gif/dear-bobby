@@ -127,7 +127,7 @@
       if (!F) return total;
       const at = (hay, t) => { const i = hay.indexOf(t); return i >= 0 && (t.length > 2 || i === 0 || /[\s|(]/.test(hay[i - 1])); };
       const word = (hay, t) => { let n = 0, i = -1; while ((i = hay.indexOf(t, i + 1)) >= 0) if (i === 0 || /[\s|(\-–]/.test(hay[i - 1])) n++; return n; };
-      const hits = F.filter((x) => terms.every((t) => at(x.hay, t)));
+      let hits = F.filter((x) => terms.every((t) => at(x.hay, t))); const whole = hits.filter((x) => terms.every((t) => word(x.hay, t))); if (whole.length) hits = whole;
       GR.forEach(([k, en, h, n]) => {
         const g = hits.filter((x) => x.r[0] === k).map((x) => ({ ...x, s: terms.filter((t) => at(x.nm, t)).length * 10 + terms.filter((t) => word(x.nm, t)).length * 5 + Math.min(4, terms.reduce((n, t) => n + word(x.hay, t), 0)) })).sort((a, b) => b.s - a.s); if (!g.length) return; total += g.length;
         more.append(el('p', 'sr-h', (he ? h : en) + (g.length > n ? ` (${g.length})` : '')));
